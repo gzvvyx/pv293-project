@@ -1,4 +1,4 @@
-# LicenseHub
+# 🔑 LicenseHub
 
 ## Getting Started
 - You can read the [assignment description](./doc/assignment.md) first to understand the requirements for this project.
