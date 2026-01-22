@@ -1,7 +1,7 @@
 stages:
   - lint
   - test
-  - docker-build
+  - build
 
 # Lint Stage
 lint:
