@@ -33,9 +33,7 @@ test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
-    - dotnet test BookHub.sln --verbosity normal
-  dependencies:
-  - build
+    - dotnet test --verbosity normal
   only:
     - merge_requests
   tags:
