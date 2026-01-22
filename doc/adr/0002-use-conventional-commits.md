@@ -1,8 +1,10 @@
 ﻿---
-status: proposed
-date: 2026-01-13
+status: accepted
+date: 2026-01-21
 decision-makers:
   - Lukáš Podvojský
+  - Timotej Kopáč
+  - Andrej Nešpor
 consulted:
 informed:
 ---
@@ -15,7 +17,7 @@ As project grows, having a consistent and clear commit message format becomes es
 
 ## Decision
 
-I choose the "Conventional Commits" format, because it provides a standardized way to structure commit messages, making it easier to understand the history and purpose of changes. Also it is widely adopted in the industry, which means that many developers are already familiar with it.
+We choose the "Conventional Commits" format, because it provides a standardized way to structure commit messages, making it easier to understand the history and purpose of changes. Also it is widely adopted in the industry, which means that many developers are already familiar with it.
 
 ### Consequences
 

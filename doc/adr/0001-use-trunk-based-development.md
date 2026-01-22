@@ -1,8 +1,10 @@
 ﻿---
-status: proposed
-date: 2026-01-13
+status: accepted
+date: 2026-01-21
 decision-makers:
   - Lukáš Podvojský
+  - Timotej Kopáč
+  - Andrej Nešpor
 consulted:
 informed:
 ---
@@ -15,7 +17,7 @@ The project requires fast, modern and reliable software delivery. To achieve thi
 
 ## Decision
 
-I choose the trunk-based development approach, because it promotes frequent integration of code changes into a shared main branch (trunk), reducing integration issues and enabling faster delivery of features and fixes. This approach also supports CI/CD practices, allowing for automated testing and deployment. The project is expected to be on the smaller scale, therefore it's better to keep things simple and avoid the overhead of managing multiple long-lived branches.
+We choose the trunk-based development approach, because it promotes frequent integration of code changes into a shared main branch (trunk), reducing integration issues and enabling faster delivery of features and fixes. This approach also supports CI/CD practices, allowing for automated testing and deployment. The project is expected to be on the smaller scale, therefore it's better to keep things simple and avoid the overhead of managing multiple long-lived branches.
 
 ### Consequences
 
@@ -30,6 +32,5 @@ I choose the trunk-based development approach, because it promotes frequent inte
 - If something breaks in the trunk, it can affect all team members until the issue is resolved.
 
 ### Compliance
-
 - Code reviews will ensure that changes are integrated into the trunk in a timely manner.
 - CI/CD pipelines will be set up to automate testing and deployment from the trunk branch.

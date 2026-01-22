@@ -1,8 +1,10 @@
 ﻿---
-status: proposed
-date: 2026-01-13
+status: accepted
+date: 2026-01-21
 decision-makers:
   - Lukáš Podvojský
+  - Timotej Kopáč
+  - Andrej Nešpor
 consulted:
 informed:
 ---
@@ -21,7 +23,7 @@ The project requires a scalable and maintainable architecture that allows for cl
 
 ## Decision
 
-I choose the modular monolith architecture, because it allows for clear separation of concerns through well-defined modules while keeping the deployment and operational complexity low. This architecture enables easier refactoring and maintenance compared to a traditional monolith, while avoiding the overhead associated with microservices, such as inter-service communication and distributed data management. Our development team consists of a small number of developers, making the modular monolith a suitable choice.
+We choose the modular monolith architecture, because it allows for clear separation of concerns through well-defined modules while keeping the deployment and operational complexity low. This architecture enables easier refactoring and maintenance compared to a traditional monolith, while avoiding the overhead associated with microservices, such as inter-service communication and distributed data management. Our development team consists of a small number of developers, making the modular monolith a suitable choice.
 
 ### Consequences
 
