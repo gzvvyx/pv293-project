@@ -7,3 +7,5 @@
 
 ## Event Storming diagram
 [![Event Storming diagram](./doc/images/event-storming-diagram.svg) Source](https://excalidraw.com/#room=f06aa97ccdfae1677d9b,aVQ2v3woGd0qqFB-DC1o3w)
+
+ci test
