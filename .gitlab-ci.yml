@@ -10,6 +10,10 @@
 # This template uses one generic job with conditional builds
 # for the default branch and all other (MR) branches.
 
+workflow:
+  rules:
+    - when: always
+
 docker-build:
   # Use the official docker image.
   image: docker:cli
