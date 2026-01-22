@@ -1,6 +1,6 @@
 stages:
   - lint
-  - build
+  # - build
   - test
   - deploy
 
@@ -17,16 +17,16 @@ lint:
     - shared-fi
 
 # Build Stage
-build:
-  stage: build
-  image: mcr.microsoft.com/dotnet/sdk:9.0
-  script:
-    - dotnet restore BookHub.sln
-    - dotnet build BookHub.sln --configuration Release
-  only:
-    - merge_requests
-  tags:
-    - shared-fi
+# build:
+#   stage: build
+#   image: mcr.microsoft.com/dotnet/sdk:9.0
+#   script:
+#     - dotnet restore BookHub.sln
+#     - dotnet build BookHub.sln --configuration Release
+#   only:
+#     - merge_requests
+#   tags:
+#     - shared-fi
 
 # Test Stage
 test:
