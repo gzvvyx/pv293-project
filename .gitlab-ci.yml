@@ -13,6 +13,8 @@
 docker-build:
   # Use the official docker image.
   image: docker:cli
+  tags:
+    - shared-fi
   stage: build
   services:
     - docker:dind
