@@ -34,6 +34,6 @@ docker-build:
       fi
   # Run this job in a branch where a Dockerfile exists
   rules:
-    - if: $CI_COMMIT_BRANCH
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       exists:
         - Dockerfile
