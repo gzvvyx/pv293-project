@@ -20,7 +20,10 @@ public static class ApplicationBuilderExtensions
             foreach (var url in app.Urls)
             {
                 Log.Information("Swagger UI available at: {SwaggerUrl}", $"{url}/swagger");
-                Log.Information("OpenAPI spec available at: {OpenApiUrl}", $"{url}/openapi/v1.json");
+                Log.Information(
+                    "OpenAPI spec available at: {OpenApiUrl}",
+                    $"{url}/openapi/v1.json"
+                );
             }
         });
 
