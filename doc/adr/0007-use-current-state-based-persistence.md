@@ -9,7 +9,7 @@ consulted:
 informed:
 ---
 
-# This decision defines the use of State-Based Persistance for the project.
+# This decision defines the use of Current State-Based Persistance for the project.
 
 ## Context and Problem Statement
 
@@ -19,11 +19,11 @@ The project must decide how to persist and manage the lifecycle of digital licen
 ## Considered Options
 
 - Event Sourcing (eventual consistency)
-- State-Based Persistence (strong consistency)
+- Current State-Based Persistence (strong consistency)
 
 ## Decision
 
-We choose State-Based Persistence, because it provides strong consistency guarantees, ensuring that the current state is always accurate and up-to-date. This approach simplifies the implementation of business logic related to state transitions, as each operation can directly modify the current state without needing to reconstruct it from a series of events. Additionally, State-Based Persistence can be easier to understand and maintain for developers who are not familiar with event sourcing patterns.
+We choose Current State-Based Persistence, because it provides strong consistency guarantees, ensuring that the current state is always accurate and up-to-date. This approach simplifies the implementation of business logic related to state transitions, as each operation can directly modify the current state without needing to reconstruct it from a series of events. Additionally, Current State-Based Persistence can be easier to understand and maintain for developers who are not familiar with event sourcing patterns.
 
 ### Consequences
 
@@ -38,7 +38,7 @@ We choose State-Based Persistence, because it provides strong consistency guaran
 
 ### Compliance
 
-- Code reviews will include checks for adherence to State-Based Persistence principles.
+- Code reviews will include checks for adherence to Current State-Based Persistence principles.
 
 ## Pros and Cons of the Options
 
@@ -58,7 +58,7 @@ https://martinfowler.com/eaaDev/EventSourcing.html
 - Bad, because debugging and tracing issues can be more challenging due to the asynchronous nature of event processing.
 - Bad, because it may require additional storage and infrastructure to manage the event store and projections.
 
-### State-Based Persistence (strong consistency)
+### Current State-Based Persistence (strong consistency)
 
 #### Positive
 - Good, because it provides strong consistency guarantees, ensuring that the current state is always accurate and up-to-date.
