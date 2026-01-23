@@ -62,5 +62,3 @@ docker-release:
     - docker push $CONTAINER_RELEASE_IMAGE
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-  only:
-    - merge_requests
