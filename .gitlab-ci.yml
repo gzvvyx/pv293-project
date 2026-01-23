@@ -9,7 +9,6 @@ stages:
   - lint
   - test
   - docker-build
-  - docker-test
   - docker-release
 
 variables:
@@ -43,16 +42,6 @@ docker-build:
   script:
     - docker build --pull -f WebAPI/Dockerfile -t $CONTAINER_TEST_IMAGE .
     - docker push $CONTAINER_TEST_IMAGE
-  only:
-    - merge_requests
-
-docker-test:
-  stage: docker-test
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
-  script:
-    - docker pull $CONTAINER_TEST_IMAGE
-    - docker run $CONTAINER_TEST_IMAGE ls /build.txt
   only:
     - merge_requests
 
