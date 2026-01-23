@@ -6,6 +6,7 @@ stages:
   - lint
   - test
   - docker-build
+  - notify
 
 variables:
   CONTAINER_RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
@@ -40,8 +41,15 @@ docker-build:
   script:
     - docker build --pull -f WebAPI/Dockerfile -t $CONTAINER_RELEASE_IMAGE .
     - docker push $CONTAINER_RELEASE_IMAGE
-    - curl $RENDER_DEPLOY_HOOK_URL
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   tags:
     - shared-fi-dind
+
+notify:
+  stage: notify
+  image: curlimages/curl:8.18.0
+  script:
+    - curl $RENDER_DEPLOY_HOOK_URL
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
