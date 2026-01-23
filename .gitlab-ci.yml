@@ -1,34 +1,28 @@
+default:
+  tags:
+    - shared-fi
+
 stages:
   - lint
-  # - build
   - test
-  - deploy
+  - docker-build
 
-# Lint Stage
+variables:
+  CONTAINER_TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  CONTAINER_RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+
 lint:
   stage: lint
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - dotnet tool restore
     - dotnet csharpier check .
-  only:
-    - merge_requests
   tags:
     - shared-fi
+  only:
+    - merge_requests
 
-# Build Stage
-# build:
-#   stage: build
-#   image: mcr.microsoft.com/dotnet/sdk:9.0
-#   script:
-#     - dotnet restore BookHub.sln
-#     - dotnet build BookHub.sln --configuration Release
-#   only:
-#     - merge_requests
-#   tags:
-#     - shared-fi
-
-# Test Stage
 test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:9.0
@@ -36,16 +30,17 @@ test:
     - dotnet test --verbosity normal
   only:
     - merge_requests
-  tags:
-    - shared-fi
 
-# Deploy Stage
-deploy:
-  stage: deploy
+docker-build:
+  stage: docker-build
+  image: docker:cli
+  services:
+    - docker:dind-rootless
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   script:
-    - echo "Deploy stage is currently under development"
-  when: manual
-  tags:
-    - shared-fi
-
-# ci test
+    - docker build -f WebAPI/Dockerfile -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE:latest .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
