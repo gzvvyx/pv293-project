@@ -11,3 +11,5 @@
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       DOTNET_RUNNING_IN_CONTAINER: "true"
+
+# test if render pulls the latest image
