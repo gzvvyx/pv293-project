@@ -4,8 +4,6 @@ default:
     - shared-fi
   services:
     - docker:dind-rootless
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
 
 stages:
   - lint
@@ -40,6 +38,8 @@ test:
 
 docker-build:
   stage: docker-build
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   script:
     - docker build --pull -t $DOCKER_IMAGE_NAME .
     - docker push $CONTAINER_TEST_IMAGE
@@ -48,6 +48,8 @@ docker-build:
 
 docker-test:
   stage: docker-test
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   script:
     - docker pull $CONTAINER_TEST_IMAGE
     - docker run $CONTAINER_TEST_IMAGE ls /build.txt
@@ -56,6 +58,8 @@ docker-test:
 
 docker-release:
   stage: docker-release
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
   script:
     - docker pull $CONTAINER_TEST_IMAGE
     - docker tag $CONTAINER_TEST_IMAGE $CONTAINER_RELEASE_IMAGE
