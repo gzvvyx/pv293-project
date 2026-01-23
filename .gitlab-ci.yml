@@ -1,52 +1,58 @@
+default:
+  image: docker:cli
+  tags:
+    - shared-fi
+  services:
+    - docker:dind-rootless
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  only:
+    - merge_requests
+
 stages:
   - lint
   - test
-  - build
+  - docker-build
+  - docker-test
+  - docker-release
 
-# Lint Stage
+variables:
+  CONTAINER_TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  CONTAINER_RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+
 lint:
   stage: lint
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - dotnet tool restore
     - dotnet csharpier check .
-  only:
-    - merge_requests
   tags:
     - shared-fi
 
-# Test Stage
 test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - dotnet test --verbosity normal
-  only:
-    - merge_requests
-  tags:
-    - shared-fi
 
 docker-build:
-  # Use the official docker image.
-  image: docker:cli
-  stage: build
-  services:
-    - docker:dind
-  variables:
-    DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
-  # All branches are tagged with $DOCKER_IMAGE_NAME (defaults to commit ref slug)
-  # Default branch is also tagged with `latest`
+  stage: docker-build
   script:
-    - docker build --pull -t "$DOCKER_IMAGE_NAME" .
-    - docker push "$DOCKER_IMAGE_NAME"
-    - |
-      if [[ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]]; then
-        docker tag "$DOCKER_IMAGE_NAME" "$CI_REGISTRY_IMAGE:latest"
-        docker push "$CI_REGISTRY_IMAGE:latest"
-      fi
-  only:
-    - merge_requests
-  tags:
-    - shared-fi
+    - docker build --pull -t $DOCKER_IMAGE_NAME .
+    - docker push $CONTAINER_TEST_IMAGE
+
+docker-test:
+  stage: docker-test
+  script:
+    - docker pull $CONTAINER_TEST_IMAGE
+    - docker run $CONTAINER_TEST_IMAGE ls /build.txt
+
+docker-release:
+  stage: docker-release
+  script:
+    - docker pull $CONTAINER_TEST_IMAGE
+    - docker tag $CONTAINER_TEST_IMAGE $CONTAINER_RELEASE_IMAGE
+    - docker push $CONTAINER_RELEASE_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
