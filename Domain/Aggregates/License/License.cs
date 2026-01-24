@@ -1,6 +1,3 @@
 ﻿namespace Domain.Aggregates.License;
 
-public class License
-{
-    
-}
+public class License { }

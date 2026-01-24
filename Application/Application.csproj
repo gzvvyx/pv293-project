@@ -16,5 +16,4 @@
   <ItemGroup>
     <Folder Include="Licensing\" />
   </ItemGroup>
-
 </Project>
