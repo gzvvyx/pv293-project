@@ -1,4 +1,10 @@
 ﻿### DotnetCore template
+
+# Project specific
+*.db
+*.db-shm
+*.db-wal
+
 # .NET Core build folders
 bin/
 obj/
