@@ -1,6 +1,3 @@
 ﻿namespace Domain.Services;
 
-public interface ILicenseService
-{
-    
-}
+public interface ILicenseService { }

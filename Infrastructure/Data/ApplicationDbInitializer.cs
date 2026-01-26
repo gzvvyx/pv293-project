@@ -12,7 +12,9 @@ public static class ApplicationDbInitializer
         using var scope = serviceProvider.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<
+            RoleManager<IdentityRole<Guid>>
+        >();
 
         // Ensure database is created
         await dbContext.Database.EnsureCreatedAsync();
@@ -47,10 +49,10 @@ public static class ApplicationDbInitializer
                     FirstName = "Admin",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow
+                    MembershipDate = DateTime.UtcNow,
                 },
                 Password = "Admin@123",
-                Roles = new[] { UserRoles.Admin }
+                Roles = new[] { UserRoles.Admin },
             },
             new
             {
@@ -61,10 +63,10 @@ public static class ApplicationDbInitializer
                     FirstName = "Customer",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow
+                    MembershipDate = DateTime.UtcNow,
                 },
                 Password = "Customer@123",
-                Roles = new[] { UserRoles.Customer }
+                Roles = new[] { UserRoles.Customer },
             },
             new
             {
@@ -75,17 +77,18 @@ public static class ApplicationDbInitializer
                     FirstName = "Multi",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow
+                    MembershipDate = DateTime.UtcNow,
                 },
                 Password = "Multi@123",
-                Roles = new[] { UserRoles.Admin, UserRoles.Customer }
-            }
+                Roles = new[] { UserRoles.Admin, UserRoles.Customer },
+            },
         };
 
         foreach (var userData in users)
         {
             var result = await userManager.CreateAsync(userData.User, userData.Password);
-            if (result.Succeeded) await userManager.AddToRolesAsync(userData.User, userData.Roles);
+            if (result.Succeeded)
+                await userManager.AddToRolesAsync(userData.User, userData.Roles);
         }
     }
 }

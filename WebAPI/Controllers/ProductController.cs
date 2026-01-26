@@ -18,7 +18,10 @@ public class ProductController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult> CreateProduct([FromBody] CreateProductCommand command, IMediator mediator)
+    public async Task<ActionResult> CreateProduct(
+        [FromBody] CreateProductCommand command,
+        IMediator mediator
+    )
     {
         var id = await mediator.Send(command);
         return Ok(id);

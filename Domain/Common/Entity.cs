@@ -3,9 +3,7 @@
 public abstract class Entity(Guid id)
 {
     protected Entity()
-        : this(Guid.NewGuid())
-    {
-    }
+        : this(Guid.NewGuid()) { }
 
     public Guid Id { get; } = id;
 

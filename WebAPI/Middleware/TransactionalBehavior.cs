@@ -11,14 +11,14 @@ public sealed class TransactionalBehavior<TRequest, TResponse>(ApplicationDbCont
     public async Task<TResponse> Handle(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
-        CancellationToken ct)
+        CancellationToken ct
+    )
     {
         var isCmdOrEvent =
-            request is ICommand<TResponse> ||
-            request is ICommand ||
-            request is IDomainEvent;
+            request is ICommand<TResponse> || request is ICommand || request is IDomainEvent;
 
-        if (!isCmdOrEvent || dbContext.Database.CurrentTransaction is not null) return await next(ct);
+        if (!isCmdOrEvent || dbContext.Database.CurrentTransaction is not null)
+            return await next(ct);
 
         await using var tx = await dbContext.Database.BeginTransactionAsync(ct);
         try

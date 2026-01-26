@@ -31,7 +31,8 @@ public class Money(decimal amount, string currency) : IEquatable<Money>
     {
         if (Currency != other.Currency)
             throw new InvalidOperationException(
-                $"Cannot add money with different currencies: {Currency} and {other.Currency}");
+                $"Cannot add money with different currencies: {Currency} and {other.Currency}"
+            );
 
         return new Money(Amount + other.Amount, Currency);
     }
@@ -40,7 +41,8 @@ public class Money(decimal amount, string currency) : IEquatable<Money>
     {
         if (Currency != other.Currency)
             throw new InvalidOperationException(
-                $"Cannot subtract money with different currencies: {Currency} and {other.Currency}");
+                $"Cannot subtract money with different currencies: {Currency} and {other.Currency}"
+            );
 
         if (Amount < other.Amount)
             throw new InvalidOperationException("Cannot subtract to a negative amount");

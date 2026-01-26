@@ -4,7 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Middleware;
 
-public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<GlobalExceptionHandlingMiddleware> logger)
+public class GlobalExceptionHandlingMiddleware(
+    RequestDelegate next,
+    ILogger<GlobalExceptionHandlingMiddleware> logger
+)
 {
     public async Task InvokeAsync(HttpContext context)
     {
@@ -25,27 +28,40 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
 
         var response = exception switch
         {
-            ValidationException validationException => HandleValidationException(context, validationException),
-            InvalidOperationException invalidOperationException => HandleInvalidOperationException(context,
-                invalidOperationException),
-            ArgumentException argumentException => HandleArgumentException(context, argumentException),
-            UnauthorizedAccessException unauthorizedAccessException => HandleUnauthorizedAccessException(context,
-                unauthorizedAccessException),
-            _ => HandleGenericException(context, exception)
+            ValidationException validationException => HandleValidationException(
+                context,
+                validationException
+            ),
+            InvalidOperationException invalidOperationException => HandleInvalidOperationException(
+                context,
+                invalidOperationException
+            ),
+            ArgumentException argumentException => HandleArgumentException(
+                context,
+                argumentException
+            ),
+            UnauthorizedAccessException unauthorizedAccessException =>
+                HandleUnauthorizedAccessException(context, unauthorizedAccessException),
+            _ => HandleGenericException(context, exception),
         };
 
-        await context.Response.WriteAsync(JsonSerializer.Serialize(response, new JsonSerializerOptions
-        {
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-        }));
+        await context.Response.WriteAsync(
+            JsonSerializer.Serialize(
+                response,
+                new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }
+            )
+        );
     }
 
-    private static object HandleValidationException(HttpContext context, ValidationException exception)
+    private static object HandleValidationException(
+        HttpContext context,
+        ValidationException exception
+    )
     {
         context.Response.StatusCode = StatusCodes.Status400BadRequest;
 
-        var errors = exception.Errors
-            .GroupBy(e => e.PropertyName)
+        var errors = exception
+            .Errors.GroupBy(e => e.PropertyName)
             .ToDictionary(
                 g => char.ToLowerInvariant(g.Key[0]) + g.Key[1..], // camelCase the property names
                 g => g.Select(e => e.ErrorMessage).ToArray()
@@ -57,11 +73,14 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
             Title = "One or more validation errors occurred.",
             Status = StatusCodes.Status400BadRequest,
             Errors = errors,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
-    private static object HandleInvalidOperationException(HttpContext context, InvalidOperationException exception)
+    private static object HandleInvalidOperationException(
+        HttpContext context,
+        InvalidOperationException exception
+    )
     {
         context.Response.StatusCode = StatusCodes.Status400BadRequest;
 
@@ -71,7 +90,7 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
             Title = "Bad Request",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
@@ -85,11 +104,14 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
             Title = "Invalid Argument",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
-    private static object HandleUnauthorizedAccessException(HttpContext context, UnauthorizedAccessException exception)
+    private static object HandleUnauthorizedAccessException(
+        HttpContext context,
+        UnauthorizedAccessException exception
+    )
     {
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
 
@@ -99,7 +121,7 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
             Title = "Forbidden",
             Status = StatusCodes.Status403Forbidden,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
@@ -113,7 +135,7 @@ public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<Glo
             Title = "An error occurred while processing your request.",
             Status = StatusCodes.Status500InternalServerError,
             Detail = "An unexpected error occurred. Please try again later.",
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 }

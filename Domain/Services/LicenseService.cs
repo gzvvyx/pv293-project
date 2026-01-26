@@ -1,5 +1,3 @@
 ﻿namespace Domain.Services;
 
-public class LicenseService : ILicenseService
-{
-}
+public class LicenseService : ILicenseService { }

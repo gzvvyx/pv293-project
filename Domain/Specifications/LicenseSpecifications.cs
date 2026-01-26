@@ -1,6 +1,3 @@
 ﻿namespace Domain.Specifications;
 
-public class LicenseSpecifications
-{
-    
-}
+public class LicenseSpecifications { }

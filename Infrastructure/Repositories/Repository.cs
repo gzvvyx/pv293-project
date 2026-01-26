@@ -7,7 +7,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
+public class Repository<TEntity> : IRepository<TEntity>
+    where TEntity : class
 {
     protected readonly ApplicationDbContext Context;
     protected readonly DbSet<TEntity> Entities;
@@ -28,63 +29,71 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
         return await Entities.ToListAsync();
     }
 
-    public virtual async Task<IEnumerable<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<IEnumerable<TEntity>> FindAsync(
+        Expression<Func<TEntity, bool>> predicate
+    )
     {
         return await Entities.Where(predicate).ToListAsync();
     }
 
-    public virtual async Task<TEntity?> SingleOrDefaultAsync(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<TEntity?> SingleOrDefaultAsync(
+        Expression<Func<TEntity, bool>> predicate
+    )
     {
         return await Entities.SingleOrDefaultAsync(predicate);
     }
 
     // Specification-based query methods
-    public virtual async Task<TEntity?> FirstOrDefaultAsync(ISpecification<TEntity> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<TEntity?> FirstOrDefaultAsync(
+        ISpecification<TEntity> specification,
+        CancellationToken cancellationToken = default
+    )
     {
         return await Entities
             .WithSpecification(specification)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public virtual async Task<IEnumerable<TEntity>> ListAsync(ISpecification<TEntity> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<IEnumerable<TEntity>> ListAsync(
+        ISpecification<TEntity> specification,
+        CancellationToken cancellationToken = default
+    )
     {
-        return await Entities
-            .WithSpecification(specification)
-            .ToListAsync(cancellationToken);
+        return await Entities.WithSpecification(specification).ToListAsync(cancellationToken);
     }
 
-    public virtual async Task<bool> AnyAsync(ISpecification<TEntity> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<bool> AnyAsync(
+        ISpecification<TEntity> specification,
+        CancellationToken cancellationToken = default
+    )
     {
-        return await Entities
-            .WithSpecification(specification)
-            .AnyAsync(cancellationToken);
+        return await Entities.WithSpecification(specification).AnyAsync(cancellationToken);
     }
 
-    public virtual async Task<int> CountAsync(ISpecification<TEntity> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<int> CountAsync(
+        ISpecification<TEntity> specification,
+        CancellationToken cancellationToken = default
+    )
     {
-        return await Entities
-            .WithSpecification(specification)
-            .CountAsync(cancellationToken);
+        return await Entities.WithSpecification(specification).CountAsync(cancellationToken);
     }
 
-    public virtual async Task<TResult?> FirstOrDefaultAsync<TResult>(ISpecification<TEntity, TResult> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<TResult?> FirstOrDefaultAsync<TResult>(
+        ISpecification<TEntity, TResult> specification,
+        CancellationToken cancellationToken = default
+    )
     {
         return await Entities
             .WithSpecification(specification)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public virtual async Task<IEnumerable<TResult>> ListAsync<TResult>(ISpecification<TEntity, TResult> specification,
-        CancellationToken cancellationToken = default)
+    public virtual async Task<IEnumerable<TResult>> ListAsync<TResult>(
+        ISpecification<TEntity, TResult> specification,
+        CancellationToken cancellationToken = default
+    )
     {
-        return await Entities
-            .WithSpecification(specification)
-            .ToListAsync(cancellationToken);
+        return await Entities.WithSpecification(specification).ToListAsync(cancellationToken);
     }
 
     public virtual void Add(TEntity entity)

@@ -11,7 +11,8 @@ public class Product : AggregateRoot
         Price = Money.Create(0, "EUR");
     }
 
-    private Product(Guid id) : base(id)
+    private Product(Guid id)
+        : base(id)
     {
         Price = Money.Create(0, "EUR");
     }
@@ -26,7 +27,7 @@ public class Product : AggregateRoot
         {
             Name = name,
             Description = description,
-            Price = price
+            Price = price,
         };
 
         product.RaiseDomainEvent(new ProductCreated { ProductId = product.Id });

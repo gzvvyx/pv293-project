@@ -17,9 +17,13 @@ namespace WebAPI.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddAuth(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddAuth(
+        this IServiceCollection services,
+        IConfiguration configuration
+    )
     {
-        services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
+        services
+            .AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
             {
                 // Password settings
                 options.Password.RequireDigit = true;
@@ -35,10 +39,13 @@ public static class ServiceCollectionExtensions
             .AddDefaultTokenProviders();
 
         var jwtSettings = configuration.GetSection("JwtSettings");
-        var secretKey = Encoding.UTF8.GetBytes(jwtSettings["Secret"] ??
-                                               throw new InvalidOperationException("JWT Secret not configured"));
+        var secretKey = Encoding.UTF8.GetBytes(
+            jwtSettings["Secret"]
+                ?? throw new InvalidOperationException("JWT Secret not configured")
+        );
 
-        services.AddAuthentication(options =>
+        services
+            .AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -56,12 +63,11 @@ public static class ServiceCollectionExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(secretKey),
                     ClockSkew = TimeSpan.Zero,
                     RoleClaimType = ClaimTypes.Role,
-                    NameClaimType = ClaimTypes.Name
+                    NameClaimType = ClaimTypes.Name,
                 };
             });
 
         services.AddAuthorization();
-
 
         return services;
     }
@@ -92,10 +98,17 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration
+    )
     {
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("DefaultConnection") ?? "Data Source=licensehub.db"));
+            options.UseSqlite(
+                configuration.GetConnectionString("DefaultConnection")
+                    ?? "Data Source=licensehub.db"
+            )
+        );
         return services;
     }
 }

@@ -6,14 +6,15 @@ using DomainProduct = Domain.Aggregates.Product.Product;
 
 namespace Application.Product.Queries;
 
-public class GetAllProductsQuery : IQuery<List<ProductDto>>
-{
-}
+public class GetAllProductsQuery : IQuery<List<ProductDto>> { }
 
 public class GetAllProductsQueryHandler(IRepository<DomainProduct> productRepository)
     : IQueryHandler<GetAllProductsQuery, List<ProductDto>>
 {
-    public async Task<List<ProductDto>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
+    public async Task<List<ProductDto>> Handle(
+        GetAllProductsQuery query,
+        CancellationToken cancellationToken
+    )
     {
         var specification = new GetAllProductsSpecification();
         var products = await productRepository.ListAsync(specification, cancellationToken);
@@ -30,7 +31,7 @@ public class GetAllProductsQueryHandler(IRepository<DomainProduct> productReposi
                 Id = product.Id,
                 Name = product.Name,
                 Description = product.Description,
-                Price = product.Price
+                Price = product.Price,
             });
         }
     }
