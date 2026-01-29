@@ -1,17 +1,11 @@
 ﻿using System.Security.Claims;
 using System.Text;
-using Application;
-using Domain.Aggregates;
-using Domain.Repositories;
-using Domain.Services;
-using FluentValidation;
-using Infrastructure.Data;
-using Infrastructure.Repositories;
+using Auth.Domain.Aggregates;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Shared.Infrastructure.Data;
 using WebAPI.Middleware;
 
 namespace WebAPI.Extensions;
@@ -119,43 +113,14 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddGenericRepository(this IServiceCollection services)
-    {
-        services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-        return services;
-    }
-
-    public static IServiceCollection AddServices(this IServiceCollection services)
-    {
-        services.AddScoped<ILicenseService, LicenseService>();
-        return services;
-    }
-
-    public static IServiceCollection AddApplication(this IServiceCollection services)
+    public static IServiceCollection AddMediatorMiddleware(this IServiceCollection services)
     {
         services.AddMediatR(configuration =>
         {
-            configuration.RegisterServicesFromAssemblyContaining<ApplicationAssemblyMarker>();
             configuration.AddOpenBehavior(typeof(ValidationBehavior<,>));
             configuration.AddOpenBehavior(typeof(TransactionalBehavior<,>));
         });
 
-        services.AddValidatorsFromAssemblyContaining<ApplicationAssemblyMarker>();
-
-        return services;
-    }
-
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration
-    )
-    {
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlite(
-                configuration.GetConnectionString("DefaultConnection")
-                    ?? "Data Source=licensehub.db"
-            )
-        );
         return services;
     }
 }

@@ -1,6 +1,6 @@
-﻿using Domain.Common.CQRS;
-using Infrastructure.Data;
-using MediatR;
+﻿using MediatR;
+using Shared.Core.Domain.CQRS;
+using Shared.Infrastructure.Data;
 
 namespace WebAPI.Middleware;
 
