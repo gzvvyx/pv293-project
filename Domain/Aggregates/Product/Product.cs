@@ -1,6 +1,6 @@
 ﻿using Domain.Common;
 using Domain.DomainEvents;
-using Domain.ValueObjects;
+using Domain.ValueObjects.Money;
 
 namespace Domain.Aggregates.Product;
 
@@ -27,7 +27,7 @@ public class Product : AggregateRoot
         {
             Name = name,
             Description = description,
-            Price = price,
+            Price = price
         };
 
         product.RaiseDomainEvent(new ProductCreated { ProductId = product.Id });

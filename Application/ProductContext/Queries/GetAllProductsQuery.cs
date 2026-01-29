@@ -1,14 +1,16 @@
 ﻿using Application.Dtos;
 using Ardalis.Specification;
+using Domain.Aggregates.Product;
 using Domain.Common.CQRS;
 using Domain.Repositories;
-using DomainProduct = Domain.Aggregates.Product.Product;
 
-namespace Application.Product.Queries;
+namespace Application.ProductContext.Queries;
 
-public class GetAllProductsQuery : IQuery<List<ProductDto>> { }
+public class GetAllProductsQuery : IQuery<List<ProductDto>>
+{
+}
 
-public class GetAllProductsQueryHandler(IRepository<DomainProduct> productRepository)
+public class GetAllProductsQueryHandler(IRepository<Product> productRepository)
     : IQueryHandler<GetAllProductsQuery, List<ProductDto>>
 {
     public async Task<List<ProductDto>> Handle(
@@ -22,16 +24,16 @@ public class GetAllProductsQueryHandler(IRepository<DomainProduct> productReposi
         return products.ToList();
     }
 
-    private sealed class GetAllProductsSpecification : Specification<DomainProduct, ProductDto>
+    private sealed class GetAllProductsSpecification : Specification<Product, ProductDto>
     {
         public GetAllProductsSpecification()
         {
-            Query.Select(product => new ProductDto
+            Query.AsNoTracking().Select(product => new ProductDto
             {
                 Id = product.Id,
                 Name = product.Name,
                 Description = product.Description,
-                Price = product.Price,
+                Price = product.Price
             });
         }
     }

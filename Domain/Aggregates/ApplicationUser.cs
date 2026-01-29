@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Domain;
+namespace Domain.Aggregates;
 
 public class ApplicationUser : IdentityUser<Guid>
 {
@@ -11,4 +11,6 @@ public class ApplicationUser : IdentityUser<Guid>
     public DateTime MembershipDate { get; set; }
 
     public string FullName => $"{FirstName} {LastName}";
+
+    public List<License.License> Licenses { get; set; }
 }

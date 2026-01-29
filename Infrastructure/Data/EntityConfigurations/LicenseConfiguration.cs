@@ -10,6 +10,10 @@ public class LicenseConfiguration : IEntityTypeConfiguration<License>
     {
         builder.HasKey(e => e.Id);
         // todo: add other properties
+
+        builder.HasOne(e => e.Owner).WithMany(o => o.Licenses).HasForeignKey(e => e.OwnerId).IsRequired(false)
+            .OnDelete(DeleteBehavior.Restrict);
+
         SeedData(builder);
     }
 
@@ -19,7 +23,7 @@ public class LicenseConfiguration : IEntityTypeConfiguration<License>
         var seedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         builder.HasData(
-        // TODO: add seed data for License entity
+            // TODO: add seed data for License entity
         );
     }
 }

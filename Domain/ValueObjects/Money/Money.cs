@@ -1,9 +1,15 @@
-﻿namespace Domain.ValueObjects;
+﻿namespace Domain.ValueObjects.Money;
 
-public class Money(decimal amount, string currency) : IEquatable<Money>
+public class Money : IEquatable<Money>
 {
-    public decimal Amount { get; } = amount;
-    public string Currency { get; } = currency;
+    private Money(decimal amount, string currency)
+    {
+        Currency = currency;
+        Amount = amount;
+    }
+
+    public decimal Amount { get; }
+    public string Currency { get; }
 
     public bool Equals(Money? other)
     {
@@ -15,14 +21,14 @@ public class Money(decimal amount, string currency) : IEquatable<Money>
 
     public static Money Create(decimal amount, string currency)
     {
-        if (amount < 0)
-            throw new ArgumentException("Amount cannot be negative", nameof(amount));
+        if (!MoneyRules.IsAmountPositive(amount))
+            throw new ArgumentException(MoneyRules.IsAmountPositiveErrorMessage, nameof(amount));
 
-        if (string.IsNullOrWhiteSpace(currency))
-            throw new ArgumentException("Currency cannot be empty", nameof(currency));
+        if (!MoneyRules.IsCurrencyNotEmpty(currency))
+            throw new ArgumentException(MoneyRules.IsAmountPositiveErrorMessage, nameof(currency));
 
-        if (currency.Length != 3)
-            throw new ArgumentException("Currency must be a 3-letter ISO code", nameof(currency));
+        if (!MoneyRules.IsCurrencyValidLength(currency))
+            throw new ArgumentException(MoneyRules.IsCurrencyValidLengthErrorMessage, nameof(currency));
 
         return new Money(amount, currency.ToUpperInvariant());
     }

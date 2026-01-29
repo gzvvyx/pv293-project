@@ -1,4 +1,4 @@
-﻿using Domain;
+﻿using Domain.Aggregates;
 using Domain.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
@@ -49,10 +49,10 @@ public static class ApplicationDbInitializer
                     FirstName = "Admin",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow,
+                    MembershipDate = DateTime.UtcNow
                 },
                 Password = "Admin@123",
-                Roles = new[] { UserRoles.Admin },
+                Roles = new[] { UserRoles.Admin }
             },
             new
             {
@@ -63,10 +63,10 @@ public static class ApplicationDbInitializer
                     FirstName = "Customer",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow,
+                    MembershipDate = DateTime.UtcNow
                 },
                 Password = "Customer@123",
-                Roles = new[] { UserRoles.Customer },
+                Roles = new[] { UserRoles.Customer }
             },
             new
             {
@@ -77,11 +77,11 @@ public static class ApplicationDbInitializer
                     FirstName = "Multi",
                     LastName = "User",
                     EmailConfirmed = true,
-                    MembershipDate = DateTime.UtcNow,
+                    MembershipDate = DateTime.UtcNow
                 },
                 Password = "Multi@123",
-                Roles = new[] { UserRoles.Admin, UserRoles.Customer },
-            },
+                Roles = new[] { UserRoles.Admin, UserRoles.Customer }
+            }
         };
 
         foreach (var userData in users)
