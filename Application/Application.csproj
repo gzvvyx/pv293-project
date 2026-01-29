@@ -13,7 +13,11 @@
   <ItemGroup>
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
+
   <ItemGroup>
-    <Folder Include="Licensing\" />
+    <Folder Include="Auth\Commands\" />
+    <Folder Include="Auth\Queries\" />
+    <Folder Include="Licensing\Commands\" />
+    <Folder Include="Licensing\Queries\" />
   </ItemGroup>
 </Project>

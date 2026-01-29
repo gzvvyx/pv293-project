@@ -5,7 +5,7 @@ public abstract class Entity(Guid id)
     protected Entity()
         : this(Guid.NewGuid()) { }
 
-    private Guid Id { get; } = id;
+    public Guid Id { get; } = id;
 
     public override bool Equals(object? obj)
     {

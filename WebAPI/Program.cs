@@ -1,8 +1,7 @@
-using Application;
-using Infrastructure;
-using Presentation;
+using Infrastructure.Data;
 using Serilog;
 using WebAPI.Extensions;
+using WebAPI.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +15,13 @@ builder.Services.AddOpenApi();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.AddApplication().AddInfrastructure().AddPresentation();
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApplication();
+
+builder.Services.AddAuth(builder.Configuration);
+
+builder.Services.AddGenericRepository();
+builder.Services.AddServices();
 
 builder.Host.UseSerilog(
     (context, configuration) =>
@@ -27,11 +32,17 @@ builder.Host.UseSerilog(
 
 var app = builder.Build();
 
+await ApplicationDbInitializer.InitializeAsync(app.Services);
+
 app.UseSwaggerUi();
 
 app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
