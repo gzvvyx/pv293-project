@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Domain.ValueObjects.Money;
+using Order.Domain.ValueObjects.Money;
 
 namespace WebAPI.Serialization;
 

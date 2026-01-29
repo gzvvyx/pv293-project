@@ -1,5 +1,9 @@
-using Infrastructure.Data;
+using Auth;
+using Order;
+using License;
 using Serilog;
+using Shared.Infrastructure;
+using Shared.Infrastructure.Data;
 using WebAPI.Extensions;
 using WebAPI.Middleware;
 using WebAPI.Serialization;
@@ -19,18 +23,15 @@ builder.Services.AddOpenApiWithSecurityScheme();
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddApplication();
+
+// Register modules
+builder.Services.AddAuthModule();
+builder.Services.AddLicenseModule();
+builder.Services.AddOrderModule();
 
 builder.Services.AddAuth(builder.Configuration);
 
-builder.Services.AddGenericRepository();
-builder.Services.AddServices();
-
-builder.Host.UseSerilog(
-    (context, configuration) =>
-    {
-        configuration.ReadFrom.Configuration(context.Configuration);
-    }
+builder.Host.UseSerilog((context, configuration) => { configuration.ReadFrom.Configuration(context.Configuration); }
 );
 
 var app = builder.Build();

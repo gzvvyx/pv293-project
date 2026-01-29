@@ -1,17 +1,11 @@
 ﻿using System.Security.Claims;
 using System.Text;
-using Application;
-using Domain.Aggregates;
-using Domain.Repositories;
-using Domain.Services;
-using FluentValidation;
-using Infrastructure.Data;
-using Infrastructure.Repositories;
+using Auth.Domain.Aggregates;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Shared.Infrastructure.Data;
 using WebAPI.Middleware;
 
 namespace WebAPI.Extensions;
@@ -24,8 +18,7 @@ public static class ServiceCollectionExtensions
             "v1",
             options =>
             {
-                options.AddDocumentTransformer(
-                    (document, context, cancellationToken) =>
+                options.AddDocumentTransformer((document, context, cancellationToken) =>
                     {
                         document.Components ??= new OpenApiComponents();
                         document.Components.SecuritySchemes ??=
@@ -36,7 +29,7 @@ public static class ServiceCollectionExtensions
                             Type = SecuritySchemeType.Http,
                             Scheme = "bearer",
                             BearerFormat = "JWT",
-                            Description = "Enter: Bearer {your JWT token}",
+                            Description = "Enter: Bearer {your JWT token}"
                         };
 
                         document.SecurityRequirements.Add(
@@ -48,11 +41,11 @@ public static class ServiceCollectionExtensions
                                         Reference = new OpenApiReference
                                         {
                                             Type = ReferenceType.SecurityScheme,
-                                            Id = "Bearer",
-                                        },
+                                            Id = "Bearer"
+                                        }
                                     },
                                     Array.Empty<string>()
-                                },
+                                }
                             }
                         );
 
@@ -88,7 +81,7 @@ public static class ServiceCollectionExtensions
         var jwtSettings = configuration.GetSection("JwtSettings");
         var secretKey = Encoding.UTF8.GetBytes(
             jwtSettings["Secret"]
-                ?? throw new InvalidOperationException("JWT Secret not configured")
+            ?? throw new InvalidOperationException("JWT Secret not configured")
         );
 
         services
@@ -110,7 +103,7 @@ public static class ServiceCollectionExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(secretKey),
                     ClockSkew = TimeSpan.Zero,
                     RoleClaimType = ClaimTypes.Role,
-                    NameClaimType = ClaimTypes.Name,
+                    NameClaimType = ClaimTypes.Name
                 };
             });
 
@@ -119,43 +112,14 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddGenericRepository(this IServiceCollection services)
-    {
-        services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-        return services;
-    }
-
-    public static IServiceCollection AddServices(this IServiceCollection services)
-    {
-        services.AddScoped<ILicenseService, LicenseService>();
-        return services;
-    }
-
-    public static IServiceCollection AddApplication(this IServiceCollection services)
+    public static IServiceCollection AddMediatorMiddleware(this IServiceCollection services)
     {
         services.AddMediatR(configuration =>
         {
-            configuration.RegisterServicesFromAssemblyContaining<ApplicationAssemblyMarker>();
             configuration.AddOpenBehavior(typeof(ValidationBehavior<,>));
             configuration.AddOpenBehavior(typeof(TransactionalBehavior<,>));
         });
 
-        services.AddValidatorsFromAssemblyContaining<ApplicationAssemblyMarker>();
-
-        return services;
-    }
-
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration
-    )
-    {
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlite(
-                configuration.GetConnectionString("DefaultConnection")
-                    ?? "Data Source=licensehub.db"
-            )
-        );
         return services;
     }
 }
