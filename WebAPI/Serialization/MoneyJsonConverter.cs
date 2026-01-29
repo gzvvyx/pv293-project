@@ -11,14 +11,16 @@ public class MoneyJsonConverter : JsonConverter<Money>
         typeof(Money)
             .GetProperty(nameof(Money.Amount))!
             .GetCustomAttribute<JsonPropertyNameAttribute>()
-            ?.Name ?? nameof(Money.Amount)
+            ?.Name
+        ?? nameof(Money.Amount)
     ).ToLower();
 
     private static readonly string CurrencyProp = (
         typeof(Money)
             .GetProperty(nameof(Money.Currency))!
             .GetCustomAttribute<JsonPropertyNameAttribute>()
-            ?.Name ?? nameof(Money.Currency)
+            ?.Name
+        ?? nameof(Money.Currency)
     ).ToLower();
 
     public override Money Read(
@@ -31,9 +33,8 @@ public class MoneyJsonConverter : JsonConverter<Money>
 
         var amount = doc.RootElement.GetProperty(AmountProp).GetDecimal();
         var currency =
-            doc.RootElement.GetProperty(CurrencyProp).GetString() ?? throw new JsonException(
-                "Currency is required"
-            );
+            doc.RootElement.GetProperty(CurrencyProp).GetString()
+            ?? throw new JsonException("Currency is required");
 
         return Money.Create(amount, currency);
     }
