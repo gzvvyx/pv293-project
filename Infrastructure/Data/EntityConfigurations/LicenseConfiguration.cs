@@ -10,6 +10,14 @@ public class LicenseConfiguration : IEntityTypeConfiguration<License>
     {
         builder.HasKey(e => e.Id);
         // todo: add other properties
+
+        builder
+            .HasOne(e => e.Owner)
+            .WithMany(o => o.Licenses)
+            .HasForeignKey(e => e.OwnerId)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Restrict);
+
         SeedData(builder);
     }
 

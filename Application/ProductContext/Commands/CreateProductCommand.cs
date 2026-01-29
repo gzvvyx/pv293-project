@@ -1,18 +1,18 @@
-﻿using Domain.Common.CQRS;
+﻿using Domain.Aggregates.Product;
+using Domain.Common.CQRS;
 using Domain.Repositories;
-using Domain.ValueObjects;
-using DomainProduct = Domain.Aggregates.Product.Product;
+using Domain.ValueObjects.Money;
 
-namespace Application.Product.Commands;
+namespace Application.ProductContext.Commands;
 
 public class CreateProductCommand : ICommand<Guid>
 {
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public Money? Price { get; set; }
+    public required Money Price { get; set; }
 }
 
-public class CreateProductCommandHandler(IRepository<DomainProduct> productRepository)
+public class CreateProductCommandHandler(IRepository<Product> productRepository)
     : ICommandHandler<CreateProductCommand, Guid>
 {
     public async Task<Guid> Handle(
@@ -20,7 +20,7 @@ public class CreateProductCommandHandler(IRepository<DomainProduct> productRepos
         CancellationToken cancellationToken
     )
     {
-        var product = DomainProduct.Create(command.Name, command.Description, command.Price);
+        var product = Product.Create(command.Name, command.Description, command.Price);
 
         productRepository.Add(product);
 

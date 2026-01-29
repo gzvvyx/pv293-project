@@ -1,4 +1,4 @@
-﻿using Domain;
+﻿using Domain.Aggregates;
 using Domain.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;

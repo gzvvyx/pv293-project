@@ -1,7 +1,7 @@
 ﻿using System.Security.Claims;
 using System.Text;
 using Application;
-using Domain;
+using Domain.Aggregates;
 using Domain.Repositories;
 using Domain.Services;
 using FluentValidation;
@@ -11,12 +11,59 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using WebAPI.Middleware;
 
 namespace WebAPI.Extensions;
 
 public static class ServiceCollectionExtensions
 {
+    public static IServiceCollection AddOpenApiWithSecurityScheme(this IServiceCollection services)
+    {
+        services.AddOpenApi(
+            "v1",
+            options =>
+            {
+                options.AddDocumentTransformer(
+                    (document, context, cancellationToken) =>
+                    {
+                        document.Components ??= new OpenApiComponents();
+                        document.Components.SecuritySchemes ??=
+                            new Dictionary<string, OpenApiSecurityScheme>();
+
+                        document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+                        {
+                            Type = SecuritySchemeType.Http,
+                            Scheme = "bearer",
+                            BearerFormat = "JWT",
+                            Description = "Enter: Bearer {your JWT token}",
+                        };
+
+                        document.SecurityRequirements.Add(
+                            new OpenApiSecurityRequirement
+                            {
+                                {
+                                    new OpenApiSecurityScheme
+                                    {
+                                        Reference = new OpenApiReference
+                                        {
+                                            Type = ReferenceType.SecurityScheme,
+                                            Id = "Bearer",
+                                        },
+                                    },
+                                    Array.Empty<string>()
+                                },
+                            }
+                        );
+
+                        return Task.CompletedTask;
+                    }
+                );
+            }
+        );
+        return services;
+    }
+
     public static IServiceCollection AddAuth(
         this IServiceCollection services,
         IConfiguration configuration

@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
     <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -15,9 +16,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Auth\Commands\" />
-    <Folder Include="Auth\Queries\" />
-    <Folder Include="Licensing\Commands\" />
-    <Folder Include="Licensing\Queries\" />
+    <Folder Include="AuthContext\Queries\" />
+    <Folder Include="LicensingContext\Commands\" />
+    <Folder Include="LicensingContext\Queries\" />
   </ItemGroup>
 </Project>

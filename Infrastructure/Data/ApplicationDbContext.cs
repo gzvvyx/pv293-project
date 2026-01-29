@@ -1,4 +1,4 @@
-﻿using Domain;
+﻿using Domain.Aggregates;
 using Domain.Common;
 using MediatR;
 using Microsoft.AspNetCore.Identity;

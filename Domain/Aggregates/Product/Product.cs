@@ -1,6 +1,6 @@
 ﻿using Domain.Common;
 using Domain.DomainEvents;
-using Domain.ValueObjects;
+using Domain.ValueObjects.Money;
 
 namespace Domain.Aggregates.Product;
 
