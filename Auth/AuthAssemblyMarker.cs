@@ -1,5 +1,3 @@
 ﻿namespace Auth;
 
-public class AuthAssemblyMarker
-{
-}
+public class AuthAssemblyMarker { }

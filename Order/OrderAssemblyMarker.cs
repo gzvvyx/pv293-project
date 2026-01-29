@@ -1,5 +1,3 @@
 ﻿namespace Order;
 
-public class OrderAssemblyMarker
-{
-}
+public class OrderAssemblyMarker { }

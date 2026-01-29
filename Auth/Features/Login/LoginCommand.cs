@@ -53,7 +53,7 @@ public class LoginCommandHandler(
             Email = user.Email!,
             FullName = user.FullName,
             Roles = roles.ToList(),
-            Expiration = expiration
+            Expiration = expiration,
         };
     }
 
@@ -69,7 +69,7 @@ public class LoginCommandHandler(
             new(ClaimTypes.Email, user.Email!),
             new(ClaimTypes.Name, user.FullName),
             new(JwtRegisteredClaimNames.Sub, user.Email!),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
         };
 
         // Add each role as a separate claim

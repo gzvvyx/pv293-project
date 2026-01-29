@@ -7,7 +7,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddOrderModule(this IServiceCollection services)
     {
-        services.AddMediatR(config => config.RegisterServicesFromAssemblyContaining<OrderAssemblyMarker>());
+        services.AddMediatR(config =>
+            config.RegisterServicesFromAssemblyContaining<OrderAssemblyMarker>()
+        );
 
         services.AddValidatorsFromAssemblyContaining<OrderAssemblyMarker>();
 

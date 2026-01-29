@@ -1,5 +1,3 @@
 ﻿namespace License;
 
-public class LicenseAssemblyMarker
-{
-}
+public class LicenseAssemblyMarker { }

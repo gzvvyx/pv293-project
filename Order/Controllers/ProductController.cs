@@ -28,8 +28,7 @@ public class ProductController : ControllerBase
 
     [HttpPost("Product")]
     public async Task<ActionResult> CreateProduct(
-        [FromBody]
-        CreateProductCommand command,
+        [FromBody] CreateProductCommand command,
         IMediator mediator
     )
     {

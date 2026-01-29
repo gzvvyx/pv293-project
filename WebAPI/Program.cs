@@ -1,6 +1,6 @@
 using Auth;
-using Order;
 using License;
+using Order;
 using Serilog;
 using Shared.Infrastructure;
 using Shared.Infrastructure.Data;
@@ -31,7 +31,11 @@ builder.Services.AddOrderModule();
 
 builder.Services.AddAuth(builder.Configuration);
 
-builder.Host.UseSerilog((context, configuration) => { configuration.ReadFrom.Configuration(context.Configuration); }
+builder.Host.UseSerilog(
+    (context, configuration) =>
+    {
+        configuration.ReadFrom.Configuration(context.Configuration);
+    }
 );
 
 var app = builder.Build();

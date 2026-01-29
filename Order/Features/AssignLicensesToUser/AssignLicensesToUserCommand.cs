@@ -13,7 +13,5 @@ public class AssignLicensesToUserCommandHandler : ICommandHandler<AssignLicenses
     public async Task Handle(
         AssignLicensesToUserCommand command,
         CancellationToken cancellationToken
-    )
-    {
-    }
+    ) { }
 }
