@@ -1,23 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1"/>
-        <PackageReference Include="MediatR" Version="14.0.0"/>
-        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1"/>
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1" />
+  </ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\Domain\Domain.csproj"/>
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Domain.csproj" />
+  </ItemGroup>
 
-    <ItemGroup>
-        <Folder Include="AuthContext\Queries\"/>
-        <Folder Include="LicensingContext\Commands\"/>
-        <Folder Include="LicensingContext\Queries\"/>
-    </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AuthContext\Queries\" />
+    <Folder Include="LicensingContext\Commands\" />
+    <Folder Include="LicensingContext\Queries\" />
+  </ItemGroup>
 </Project>

@@ -4,9 +4,7 @@ namespace Domain.Aggregates.License;
 
 public class License : AggregateRoot
 {
-    private License()
-    {
-    }
+    private License() { }
 
     public Guid? OwnerId { get; private set; }
     public ApplicationUser? Owner { get; set; }
@@ -20,7 +18,7 @@ public class License : AggregateRoot
         {
             Name = name,
             ValidFrom = validFrom,
-            ValidTo = validTo
+            ValidTo = validTo,
         };
 
         return license;

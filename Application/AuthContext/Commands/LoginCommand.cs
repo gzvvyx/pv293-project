@@ -28,10 +28,13 @@ public class LoginResponse
 
 public class LoginCommandHandler(
     UserManager<ApplicationUser> userManager,
-    IConfiguration configuration)
-    : IRequestHandler<LoginCommand, LoginResponse>
+    IConfiguration configuration
+) : IRequestHandler<LoginCommand, LoginResponse>
 {
-    public async Task<LoginResponse> Handle(LoginCommand request, CancellationToken cancellationToken)
+    public async Task<LoginResponse> Handle(
+        LoginCommand request,
+        CancellationToken cancellationToken
+    )
     {
         var user = await userManager.FindByEmailAsync(request.Email);
         if (user == null || !await userManager.CheckPasswordAsync(user, request.Password))
@@ -41,7 +44,9 @@ public class LoginCommandHandler(
         var token = GenerateJwtToken(user, roles.ToList());
 
         var jwtSettings = configuration.GetSection("JwtSettings");
-        var expiration = DateTime.UtcNow.AddMinutes(Convert.ToDouble(jwtSettings["ExpirationMinutes"]));
+        var expiration = DateTime.UtcNow.AddMinutes(
+            Convert.ToDouble(jwtSettings["ExpirationMinutes"])
+        );
 
         return new LoginResponse
         {
@@ -49,7 +54,7 @@ public class LoginCommandHandler(
             Email = user.Email!,
             FullName = user.FullName,
             Roles = roles.ToList(),
-            Expiration = expiration
+            Expiration = expiration,
         };
     }
 
@@ -65,11 +70,12 @@ public class LoginCommandHandler(
             new(ClaimTypes.Email, user.Email!),
             new(ClaimTypes.Name, user.FullName),
             new(JwtRegisteredClaimNames.Sub, user.Email!),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
         };
 
         // Add each role as a separate claim
-        foreach (var role in roles) claims.Add(new Claim(ClaimTypes.Role, role));
+        foreach (var role in roles)
+            claims.Add(new Claim(ClaimTypes.Role, role));
 
         var token = new JwtSecurityToken(
             jwtSettings["Issuer"],

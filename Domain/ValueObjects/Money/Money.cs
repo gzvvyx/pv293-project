@@ -28,7 +28,10 @@ public class Money : IEquatable<Money>
             throw new ArgumentException(MoneyRules.IsAmountPositiveErrorMessage, nameof(currency));
 
         if (!MoneyRules.IsCurrencyValidLength(currency))
-            throw new ArgumentException(MoneyRules.IsCurrencyValidLengthErrorMessage, nameof(currency));
+            throw new ArgumentException(
+                MoneyRules.IsCurrencyValidLengthErrorMessage,
+                nameof(currency)
+            );
 
         return new Money(amount, currency.ToUpperInvariant());
     }

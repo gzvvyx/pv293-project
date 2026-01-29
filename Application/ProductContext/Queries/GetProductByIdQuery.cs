@@ -24,7 +24,7 @@ public class GetProductByIdQueryHandler(IRepository<Product> productRepository)
             Id = product!.Id,
             Name = product.Name,
             Description = product.Description,
-            Price = product.Price
+            Price = product.Price,
         };
 
         return productDto;

@@ -27,8 +27,7 @@ public class ProductController : ControllerBase
 
     [HttpPost("Product/CreateLicensesForProducts")]
     public async Task<ActionResult> CreateProduct(
-        [FromBody]
-        CreateLicensesForProductsCommand command,
+        [FromBody] CreateLicensesForProductsCommand command,
         IMediator mediator
     )
     {
@@ -38,8 +37,7 @@ public class ProductController : ControllerBase
 
     [HttpPost("Product")]
     public async Task<ActionResult> CreateProduct(
-        [FromBody]
-        CreateProductCommand command,
+        [FromBody] CreateProductCommand command,
         IMediator mediator
     )
     {

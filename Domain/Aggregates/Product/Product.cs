@@ -27,7 +27,7 @@ public class Product : AggregateRoot
         {
             Name = name,
             Description = description,
-            Price = price
+            Price = price,
         };
 
         product.RaiseDomainEvent(new ProductCreated { ProductId = product.Id });

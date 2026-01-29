@@ -6,9 +6,7 @@ using Domain.Repositories;
 
 namespace Application.ProductContext.Queries;
 
-public class GetAllProductsQuery : IQuery<List<ProductDto>>
-{
-}
+public class GetAllProductsQuery : IQuery<List<ProductDto>> { }
 
 public class GetAllProductsQueryHandler(IRepository<Product> productRepository)
     : IQueryHandler<GetAllProductsQuery, List<ProductDto>>
@@ -28,13 +26,15 @@ public class GetAllProductsQueryHandler(IRepository<Product> productRepository)
     {
         public GetAllProductsSpecification()
         {
-            Query.AsNoTracking().Select(product => new ProductDto
-            {
-                Id = product.Id,
-                Name = product.Name,
-                Description = product.Description,
-                Price = product.Price
-            });
+            Query
+                .AsNoTracking()
+                .Select(product => new ProductDto
+                {
+                    Id = product.Id,
+                    Name = product.Name,
+                    Description = product.Description,
+                    Price = product.Price,
+                });
         }
     }
 }

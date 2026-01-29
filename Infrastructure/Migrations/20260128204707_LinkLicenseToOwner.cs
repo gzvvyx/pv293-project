@@ -15,12 +15,14 @@ namespace Infrastructure.Migrations
                 name: "OwnerId",
                 table: "License",
                 type: "TEXT",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_License_OwnerId",
                 table: "License",
-                column: "OwnerId");
+                column: "OwnerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_License_AspNetUsers_OwnerId",
@@ -28,7 +30,8 @@ namespace Infrastructure.Migrations
                 column: "OwnerId",
                 principalTable: "AspNetUsers",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
         }
 
         /// <inheritdoc />
@@ -36,15 +39,12 @@ namespace Infrastructure.Migrations
         {
             migrationBuilder.DropForeignKey(
                 name: "FK_License_AspNetUsers_OwnerId",
-                table: "License");
+                table: "License"
+            );
 
-            migrationBuilder.DropIndex(
-                name: "IX_License_OwnerId",
-                table: "License");
+            migrationBuilder.DropIndex(name: "IX_License_OwnerId", table: "License");
 
-            migrationBuilder.DropColumn(
-                name: "OwnerId",
-                table: "License");
+            migrationBuilder.DropColumn(name: "OwnerId", table: "License");
         }
     }
 }

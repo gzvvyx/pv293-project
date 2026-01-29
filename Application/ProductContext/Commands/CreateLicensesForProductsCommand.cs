@@ -12,21 +12,24 @@ public class CreateLicensesForProductsCommand : ICommand<List<Guid>>
 
 public class CreateLicenseForProductsCommandHandler(
     IRepository<Product> productRepository,
-    IRepository<License> licenseRepository)
-    : ICommandHandler<CreateLicensesForProductsCommand, List<Guid>>
+    IRepository<License> licenseRepository
+) : ICommandHandler<CreateLicensesForProductsCommand, List<Guid>>
 {
     public async Task<List<Guid>> Handle(
         CreateLicensesForProductsCommand command,
         CancellationToken cancellationToken
     )
     {
-        var products = await productRepository.FindAsync(p => command.ProductIds.Contains(p.Id)
-        );
+        var products = await productRepository.FindAsync(p => command.ProductIds.Contains(p.Id));
 
-        var licenses = products.Select(product =>
-            License.Create(product.Name, DateTime.UtcNow, DateTime.UtcNow.AddMonths(1))).ToList();
+        var licenses = products
+            .Select(product =>
+                License.Create(product.Name, DateTime.UtcNow, DateTime.UtcNow.AddMonths(1))
+            )
+            .ToList();
 
-        foreach (var license in licenses) licenseRepository.Add(license);
+        foreach (var license in licenses)
+            licenseRepository.Add(license);
 
         return licenses.Select(l => l.Id).ToList();
     }

@@ -10,8 +10,7 @@ public class AssignLicensesToUserCommand : ICommand
     public List<Guid> LicenseIds { get; set; } = [];
 }
 
-public class AssignLicensesToUserCommandHandler(
-    IRepository<License> licenseRepository)
+public class AssignLicensesToUserCommandHandler(IRepository<License> licenseRepository)
     : ICommandHandler<AssignLicensesToUserCommand>
 {
     public async Task Handle(
@@ -21,7 +20,8 @@ public class AssignLicensesToUserCommandHandler(
     {
         var licenses = await licenseRepository.FindAsync(l => command.LicenseIds.Contains(l.Id));
 
-        foreach (var license in licenses) license.AssignOwner(command.UserId);
+        foreach (var license in licenses)
+            license.AssignOwner(command.UserId);
 
         // TODO: Implement license assignment logic
         // - Validate user exists
