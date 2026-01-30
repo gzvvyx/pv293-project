@@ -1,0 +1,29 @@
+﻿namespace Shared.Core.Abstractions;
+
+public enum ErrorType
+{
+    NotFound,
+    Validation,
+    Unauthorized,
+    Unspecified,
+}
+
+public sealed record Error
+{
+    public ErrorType Type { get; }
+    public string Message { get; }
+
+    private Error(ErrorType type, string message)
+    {
+        Type = type;
+        Message = message;
+    }
+
+    public static Error NotFound(string message) => new(ErrorType.NotFound, message);
+
+    public static Error Validation(string message) => new(ErrorType.Validation, message);
+
+    public static Error Unauthorized(string message) => new(ErrorType.Unauthorized, message);
+
+    public static Error Unspecified(string message) => new(ErrorType.Unspecified, message);
+}
