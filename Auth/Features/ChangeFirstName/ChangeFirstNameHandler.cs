@@ -1,6 +1,6 @@
 ﻿using Auth.Domain.Aggregates;
 using Microsoft.AspNetCore.Identity;
-using Shared.Core.Abstractions;
+using Shared.Core.Domain.Abstractions;
 using Shared.Core.Domain.CQRS;
 
 namespace Auth.Features.ChangeFirstName;

@@ -1,15 +1,23 @@
-﻿using Shared.Core.Domain;
+﻿using License.Domain.Enums;
+using License.Domain.ValueObjects;
+using Shared.Core.Domain;
+using Shared.Core.Domain.DomainEvents;
 
 namespace License.Domain.Aggregates;
 
 public class License : AggregateRoot
 {
-    private License() { }
+    private License()
+    {
+    }
 
     public Guid? OwnerId { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public DateTime ValidFrom { get; private set; } = DateTime.UtcNow;
     public DateTime ValidTo { get; private set; } = DateTime.UtcNow;
+    public LicenseType LicenseType { get; private set; } = LicenseType.Internal;
+    public LicenseStatus LicenseStatus { get; private set; } = LicenseStatus.Inactive;
+    public List<Key> Keys { get; } = new();
 
     public static License Create(string name, DateTime validFrom, DateTime validTo)
     {
@@ -17,7 +25,7 @@ public class License : AggregateRoot
         {
             Name = name,
             ValidFrom = validFrom,
-            ValidTo = validTo,
+            ValidTo = validTo
         };
 
         return license;
@@ -26,5 +34,28 @@ public class License : AggregateRoot
     public void AssignOwner(Guid ownerId)
     {
         OwnerId = ownerId;
+
+        RaiseDomainEvent(new LicenseAssignedToOwner
+        {
+            LicenseId = Id,
+            OwnerId = ownerId
+        });
+    }
+
+    public Guid GenerateKey()
+    {
+        var key = Key.Create();
+        Keys.Add(key);
+        RaiseDomainEvent(new KeyGenerated
+        {
+            KeyId = key.Id
+        });
+        return key.Id;
+    }
+
+    public void Activate()
+    {
+        LicenseStatus = LicenseStatus.Active;
+        RaiseDomainEvent(new LicenseActivated {});
     }
 }

@@ -6,7 +6,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using Shared.Core.Abstractions;
+using Shared.Core.Domain.Abstractions;
 
 namespace Auth.Features.Login;
 
@@ -18,9 +18,7 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
         var user = await userManager.FindByEmailAsync(request.Email);
 
         if (user == null || !await userManager.CheckPasswordAsync(user, request.Password))
-        {
             return new Result<LoginResponse>(Error.Unauthorized("Invalid email or password."));
-        }
 
         var jwtSettings = configuration.GetSection("JwtSettings");
         var expiration = DateTime.UtcNow.AddMinutes(
@@ -48,13 +46,13 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Email, user.Email!),
             new(ClaimTypes.Name, user.FullName),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
         var token = new JwtSecurityToken(
-            issuer: jwtSettings["Issuer"],
-            audience: jwtSettings["Audience"],
-            claims: claims,
+            jwtSettings["Issuer"],
+            jwtSettings["Audience"],
+            claims,
             expires: expiration,
             signingCredentials: credentials
         );

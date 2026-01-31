@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using License.Features.AssignLicensesToCurrentUser;
+using License.Features.GetAllLicenses;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
 
 namespace License.Controllers;
 
@@ -6,10 +9,20 @@ namespace License.Controllers;
 [Route("api/[controller]")]
 public class LicenseController : ControllerBase
 {
-    [HttpGet]
-    public async Task<ActionResult> GetLicenses()
+    [HttpGet("GetAllLicenses")]
+    public async Task<ActionResult> GetAllLicenses(IMediator mediator)
     {
-        var licenses = Array.Empty<string>();
+        var query = new GetAllLicensesQuery();
+        var licenses = await mediator.Send(query);
         return Ok(licenses);
+    }
+
+    [HttpPost("AssignLicensesToOwner")]
+    public async Task<ActionResult> AssignLicensesToOwner(IMediator mediator,
+        [FromBody]
+        AssignLicensesToOwnerCommand command)
+    {
+        var licenseIds = await mediator.Send(command);
+        return Ok(licenseIds);
     }
 }

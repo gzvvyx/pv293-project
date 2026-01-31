@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace Shared.Core.Abstractions;
+namespace Shared.Core.Domain.Abstractions;
 
 public class Result
 {
@@ -20,9 +20,15 @@ public class Result
     public bool IsSuccess { get; }
     public bool IsFailure => !IsSuccess;
 
-    public static Result Success() => new();
+    public static Result Success()
+    {
+        return new Result();
+    }
 
-    public static Result Failure(Error error) => new(error);
+    public static Result Failure(Error error)
+    {
+        return new Result(error);
+    }
 
     public bool HasError([NotNullWhen(true)] out Error? error)
     {
@@ -33,8 +39,8 @@ public class Result
 
 public class Result<T>
 {
-    private readonly T? _value;
     private readonly Error? _error;
+    private readonly T? _value;
 
     public Result(T value)
     {

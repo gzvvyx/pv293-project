@@ -8,6 +8,14 @@ public class LicenseConfiguration : IEntityTypeConfiguration<Domain.Aggregates.L
     public void Configure(EntityTypeBuilder<Domain.Aggregates.License> builder)
     {
         builder.HasKey(e => e.Id);
+        builder.Property(e => e.Name)
+            .IsRequired()
+            .HasMaxLength(200);
+        builder.Property(e => e.ValidFrom)
+            .IsRequired();
+        builder.Property(e => e.ValidTo)
+            .IsRequired();
+
         // todo: add other properties
 
         // builder
@@ -26,7 +34,7 @@ public class LicenseConfiguration : IEntityTypeConfiguration<Domain.Aggregates.L
         var seedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         builder.HasData(
-        // TODO: add seed data for License entity
+            // TODO: add seed data for License entity
         );
     }
 }
