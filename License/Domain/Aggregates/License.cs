@@ -7,9 +7,7 @@ namespace License.Domain.Aggregates;
 
 public class License : AggregateRoot
 {
-    private License()
-    {
-    }
+    private License() { }
 
     public Guid? OwnerId { get; private set; }
     public string Name { get; private set; } = string.Empty;
@@ -28,7 +26,7 @@ public class License : AggregateRoot
             ValidFrom = validFrom,
             ValidTo = validTo,
             LicenseType = LicenseType.Internal,
-            LicenseStatus = LicenseStatus.Inactive
+            LicenseStatus = LicenseStatus.Inactive,
         };
 
         return license;
@@ -38,11 +36,7 @@ public class License : AggregateRoot
     {
         OwnerId = ownerId;
 
-        RaiseDomainEvent(new LicenseAssignedToOwner
-        {
-            LicenseId = Id,
-            OwnerId = ownerId
-        });
+        RaiseDomainEvent(new LicenseAssignedToOwner { LicenseId = Id, OwnerId = ownerId });
     }
 
     public void KeyFromString(string value)
@@ -55,11 +49,7 @@ public class License : AggregateRoot
     {
         var key = Key.Create();
         Keys.Add(key);
-        RaiseDomainEvent(new KeyGenerated
-        {
-            LicenseId = Id,
-            KeyId = key.Id
-        });
+        RaiseDomainEvent(new KeyGenerated { LicenseId = Id, KeyId = key.Id });
         return key.Id;
     }
 

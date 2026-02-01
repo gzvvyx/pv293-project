@@ -3,7 +3,5 @@
 public class ExternalServiceFailedException : Exception
 {
     public ExternalServiceFailedException(string message)
-        : base(message)
-    {
-    }
+        : base(message) { }
 }

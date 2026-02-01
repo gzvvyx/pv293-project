@@ -28,7 +28,8 @@ public class AuthController : ControllerBase
         var command = new LoginCommand(request.Email, request.Password);
         var result = await _sender.Send(command);
 
-        if (result.HasError(out var error, out var response) && error is not null) MapError(error);
+        if (result.HasError(out var error, out var response) && error is not null)
+            MapError(error);
 
         return Ok(response);
     }
@@ -44,7 +45,8 @@ public class AuthController : ControllerBase
         );
         var result = await _sender.Send(command);
 
-        if (result.HasError(out var error, out var response) && error is not null) MapError(error);
+        if (result.HasError(out var error, out var response) && error is not null)
+            MapError(error);
 
         return CreatedAtAction(nameof(Register), new { id = response?.Id }, response);
     }
@@ -114,7 +116,7 @@ public class AuthController : ControllerBase
             ErrorType.NotFound => NotFound(error),
             ErrorType.Validation => BadRequest(error),
             ErrorType.Unauthorized => Unauthorized(error),
-            _ => StatusCode(500, error)
+            _ => StatusCode(500, error),
         };
     }
 }

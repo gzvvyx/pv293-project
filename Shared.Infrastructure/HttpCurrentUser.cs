@@ -13,17 +13,13 @@ public sealed class HttpCurrentUser : ICurrentUser
         _http = http;
     }
 
-    public bool IsAuthenticated =>
-        _http.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
+    public bool IsAuthenticated => _http.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
 
     public Guid UserId
     {
         get
         {
-            var value = _http.HttpContext?
-                .User?
-                .FindFirst(ClaimTypes.NameIdentifier)
-                ?.Value;
+            var value = _http.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (value is null)
                 throw new UnauthorizedAccessException();

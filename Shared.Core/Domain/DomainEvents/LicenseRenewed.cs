@@ -2,7 +2,4 @@
 
 namespace Shared.Core.Domain.DomainEvents;
 
-public class LicenseRenewed : IDomainEvent
-{
-    
-}
+public class LicenseRenewed : IDomainEvent { }

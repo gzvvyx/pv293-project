@@ -45,7 +45,11 @@ public class GlobalExceptionHandlingMiddleware(
                 HandleUnauthorizedAccessException(context, unauthorizedAccessException),
             ExternalServiceFailedException externalServiceFailedException =>
                 HandleExternalServiceFailedException(context, externalServiceFailedException),
-            _ => HandleGenericException(context, exception)
+            EntityNotFoundException entityNotFoundException => HandleEntityNotFoundException(
+                context,
+                entityNotFoundException
+            ),
+            _ => HandleGenericException(context, exception),
         };
 
         await context.Response.WriteAsync(
@@ -76,7 +80,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "One or more validation errors occurred.",
             Status = StatusCodes.Status400BadRequest,
             Errors = errors,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
@@ -93,7 +97,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Bad Request",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
@@ -107,7 +111,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Invalid Argument",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
@@ -124,13 +128,14 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Forbidden",
             Status = StatusCodes.Status403Forbidden,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 
     private static object HandleExternalServiceFailedException(
         HttpContext context,
-        ExternalServiceFailedException exception)
+        ExternalServiceFailedException exception
+    )
     {
         context.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
@@ -140,7 +145,24 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "External Service Error",
             Status = StatusCodes.Status500InternalServerError,
             Detail = exception.Message,
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
+        };
+    }
+
+    private static object HandleEntityNotFoundException(
+        HttpContext context,
+        EntityNotFoundException exception
+    )
+    {
+        context.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+        return new ProblemDetails
+        {
+            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+            Title = "Entity Not Found",
+            Status = StatusCodes.Status400BadRequest,
+            Detail = exception.Message,
+            Instance = context.Request.Path,
         };
     }
 
@@ -154,7 +176,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "An error occurred while processing your request.",
             Status = StatusCodes.Status500InternalServerError,
             Detail = "An unexpected error occurred. Please try again later.",
-            Instance = context.Request.Path
+            Instance = context.Request.Path,
         };
     }
 }

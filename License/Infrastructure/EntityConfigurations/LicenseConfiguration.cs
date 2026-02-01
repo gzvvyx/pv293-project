@@ -8,23 +8,20 @@ public class LicenseConfiguration : IEntityTypeConfiguration<Domain.Aggregates.L
     public void Configure(EntityTypeBuilder<Domain.Aggregates.License> builder)
     {
         builder.HasKey(e => e.Id);
-        builder.Property(e => e.Name)
-            .IsRequired()
-            .HasMaxLength(200);
-        builder.Property(e => e.ValidFrom)
-            .IsRequired();
-        builder.Property(e => e.ValidTo)
-            .IsRequired();
-        builder.OwnsMany(e => e.Keys, keysBuilder =>
-        {
-            keysBuilder.ToTable("Keys");
-            keysBuilder.WithOwner().HasForeignKey("LicenseId");
-            keysBuilder.HasKey("Id");
-            keysBuilder.Property(k => k.Id).ValueGeneratedNever();
-            keysBuilder.Property(k => k.Value)
-                .IsRequired()
-                .HasMaxLength(100);
-        });
+        builder.Property(e => e.Name).IsRequired().HasMaxLength(200);
+        builder.Property(e => e.ValidFrom).IsRequired();
+        builder.Property(e => e.ValidTo).IsRequired();
+        builder.OwnsMany(
+            e => e.Keys,
+            keysBuilder =>
+            {
+                keysBuilder.ToTable("Keys");
+                keysBuilder.WithOwner().HasForeignKey("LicenseId");
+                keysBuilder.HasKey("Id");
+                keysBuilder.Property(k => k.Id).ValueGeneratedNever();
+                keysBuilder.Property(k => k.Value).IsRequired().HasMaxLength(100);
+            }
+        );
 
         // todo: add other properties
 
@@ -44,7 +41,7 @@ public class LicenseConfiguration : IEntityTypeConfiguration<Domain.Aggregates.L
         var seedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         builder.HasData(
-            // TODO: add seed data for License entity
+        // TODO: add seed data for License entity
         );
     }
 }

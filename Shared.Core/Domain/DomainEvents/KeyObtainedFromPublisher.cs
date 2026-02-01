@@ -2,6 +2,4 @@
 
 namespace Shared.Core.Domain.DomainEvents;
 
-public class KeyObtainedFromPublisher : IDomainEvent
-{
-}
+public class KeyObtainedFromPublisher : IDomainEvent { }

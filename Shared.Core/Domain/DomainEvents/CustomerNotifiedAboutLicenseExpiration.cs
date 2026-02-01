@@ -2,6 +2,4 @@
 
 namespace Shared.Core.Domain.DomainEvents;
 
-public class CustomerNotifiedAboutLicenseExpiration : IDomainEvent
-{
-}
+public class CustomerNotifiedAboutLicenseExpiration : IDomainEvent { }

@@ -3,5 +3,5 @@
 public enum LicenseType
 {
     Internal,
-    External
+    External,
 }

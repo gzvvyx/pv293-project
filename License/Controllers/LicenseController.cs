@@ -9,15 +9,20 @@ using License.Features.NotifyCustomerAboutLicenseExpiration;
 using License.Features.ObtainKey;
 using License.Features.RenewLicense;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace License.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class LicenseController : ControllerBase
 {
     [HttpGet("GetAllLicenses")]
+    [ProducesResponseType(typeof(GetAllLicensesResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> GetAllLicenses(IMediator mediator)
     {
         var query = new GetAllLicensesQuery();
@@ -26,6 +31,9 @@ public class LicenseController : ControllerBase
     }
 
     [HttpGet("GetLicenseById/{licenseId:guid}")]
+    [ProducesResponseType(typeof(GetLicenseByIdResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> GetLicenseById(IMediator mediator, Guid licenseId)
     {
         var query = new GetLicenseByIdQuery(licenseId);
@@ -34,62 +42,112 @@ public class LicenseController : ControllerBase
     }
 
     [HttpPost("AssignLicensesToOwner")]
-    public async Task<ActionResult> AssignLicensesToOwner(IMediator mediator,
-        [FromBody]
-        AssignLicensesToOwnerCommand command)
+    [ProducesResponseType(typeof(AssignLicensesToOwnerResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> AssignLicensesToOwner(
+        IMediator mediator,
+        [FromBody] AssignLicensesToOwnerCommand command
+    )
     {
         var licenseIds = await mediator.Send(command);
         return Ok(licenseIds);
     }
 
     [HttpPost("GenerateKey")]
-    public async Task<ActionResult> GenerateKey(IMediator mediator, [FromBody] GenerateKeyCommand command)
+    [ProducesResponseType(typeof(GenerateKeyResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> GenerateKey(
+        IMediator mediator,
+        [FromBody] GenerateKeyCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);
     }
 
     [HttpPost("ObtainKey")]
-    public async Task<ActionResult> ObtainKey(IMediator mediator, [FromBody] ObtainKeyCommand command)
+    [ProducesResponseType(typeof(ObtainKeyResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> ObtainKey(
+        IMediator mediator,
+        [FromBody] ObtainKeyCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);
     }
 
     [HttpPost("ActivateLicense")]
-    public async Task<ActionResult> ActivateLicense(IMediator mediator, [FromBody] ActivateLicenseCommand command)
+    [ProducesResponseType(typeof(ActivateLicenseResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> ActivateLicense(
+        IMediator mediator,
+        [FromBody] ActivateLicenseCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);
     }
 
     [HttpGet("CheckLicenseExpiration/{licenseId:guid}")]
+    [ProducesResponseType(typeof(CheckLicenseExpirationResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> CheckLicenseExpiration(IMediator mediator, Guid licenseId)
     {
-        var checkedLicenseId = await mediator.Send(new CheckLicenseExpirationCommand
-        {
-            LicenseId = licenseId
-        });
+        var checkedLicenseId = await mediator.Send(
+            new CheckLicenseExpirationCommand { LicenseId = licenseId }
+        );
         return Ok(checkedLicenseId);
     }
 
     [HttpPost("DeactivateLicense")]
-    public async Task<ActionResult> DeactivateLicense(IMediator mediator, [FromBody] DeactivateLicenseCommand command)
+    [ProducesResponseType(typeof(DeactivateLicenseResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> DeactivateLicense(
+        IMediator mediator,
+        [FromBody] DeactivateLicenseCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);
     }
 
     [HttpPost("NotifyCustomerAboutLicenseExpiration")]
-    public async Task<ActionResult> NotifyCustomerAboutLicenseExpiration(IMediator mediator,
-        [FromBody] NotifyCustomerAboutLicenseExpirationCommand command)
+    [ProducesResponseType(
+        typeof(NotifyCustomerAboutLicenseExpirationResponse),
+        StatusCodes.Status200OK
+    )]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> NotifyCustomerAboutLicenseExpiration(
+        IMediator mediator,
+        [FromBody] NotifyCustomerAboutLicenseExpirationCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);
     }
 
     [HttpPost("RenewLicense")]
-    public async Task<ActionResult> RenewLicense(IMediator mediator, [FromBody] RenewLicenseCommand command)
+    [ProducesResponseType(typeof(RenewLicenseResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> RenewLicense(
+        IMediator mediator,
+        [FromBody] RenewLicenseCommand command
+    )
     {
         var response = await mediator.Send(command);
         return Ok(response);

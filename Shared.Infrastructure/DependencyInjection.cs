@@ -21,7 +21,7 @@ public static class DependencyInjection
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlite(
                 configuration.GetConnectionString("DefaultConnection")
-                ?? "Data Source=licensehub.db"
+                    ?? "Data Source=licensehub.db"
             )
         );
 

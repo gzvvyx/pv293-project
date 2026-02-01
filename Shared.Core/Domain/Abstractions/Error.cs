@@ -5,7 +5,7 @@ public enum ErrorType
     NotFound,
     Validation,
     Unauthorized,
-    Unspecified
+    Unspecified,
 }
 
 public sealed record Error

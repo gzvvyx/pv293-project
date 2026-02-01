@@ -8,4 +8,5 @@ public record LicenseDto(
     string Name,
     DateTime ValidFrom,
     DateTime ValidTo,
-    IReadOnlyList<Key> Keys);
+    IReadOnlyList<Key> Keys
+);

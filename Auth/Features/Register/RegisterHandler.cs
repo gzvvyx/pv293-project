@@ -14,7 +14,8 @@ public class RegisterHandler(UserManager<ApplicationUser> userManager)
     )
     {
         var existingUser = await userManager.FindByEmailAsync(request.Email);
-        if (existingUser != null) return new Result<RegisterResponse>(Error.Validation("Email is already in use."));
+        if (existingUser != null)
+            return new Result<RegisterResponse>(Error.Validation("Email is already in use."));
 
         var user = new ApplicationUser
         {
@@ -22,7 +23,7 @@ public class RegisterHandler(UserManager<ApplicationUser> userManager)
             Email = request.Email,
             UserName = request.Email,
             FirstName = request.FirstName,
-            LastName = request.LastName
+            LastName = request.LastName,
         };
 
         var result = await userManager.CreateAsync(user, request.Password);

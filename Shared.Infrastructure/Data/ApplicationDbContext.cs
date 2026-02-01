@@ -15,9 +15,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     private readonly IMediator? _mediator;
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options)
-    {
-    }
+        : base(options) { }
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IMediator mediator)
         : base(options)

@@ -3,5 +3,5 @@
 public enum LicenseStatus
 {
     Active,
-    Inactive
+    Inactive,
 }

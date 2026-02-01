@@ -19,7 +19,8 @@ public static class ServiceCollectionExtensions
             "v1",
             options =>
             {
-                options.AddDocumentTransformer((document, context, cancellationToken) =>
+                options.AddDocumentTransformer(
+                    (document, context, cancellationToken) =>
                     {
                         document.Components ??= new OpenApiComponents();
                         document.Components.SecuritySchemes ??=
@@ -30,7 +31,7 @@ public static class ServiceCollectionExtensions
                             Type = SecuritySchemeType.Http,
                             Scheme = "bearer",
                             BearerFormat = "JWT",
-                            Description = "Enter: Bearer {your JWT token}"
+                            Description = "Enter: Bearer {your JWT token}",
                         };
 
                         document.SecurityRequirements.Add(
@@ -42,11 +43,11 @@ public static class ServiceCollectionExtensions
                                         Reference = new OpenApiReference
                                         {
                                             Type = ReferenceType.SecurityScheme,
-                                            Id = "Bearer"
-                                        }
+                                            Id = "Bearer",
+                                        },
                                     },
                                     Array.Empty<string>()
-                                }
+                                },
                             }
                         );
 
@@ -82,7 +83,7 @@ public static class ServiceCollectionExtensions
         var jwtSettings = configuration.GetSection("JwtSettings");
         var secretKey = Encoding.UTF8.GetBytes(
             jwtSettings["Secret"]
-            ?? throw new InvalidOperationException("JWT Secret not configured")
+                ?? throw new InvalidOperationException("JWT Secret not configured")
         );
 
         services
@@ -104,7 +105,7 @@ public static class ServiceCollectionExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(secretKey),
                     ClockSkew = TimeSpan.Zero,
                     RoleClaimType = ClaimTypes.Role,
-                    NameClaimType = ClaimTypes.Name
+                    NameClaimType = ClaimTypes.Name,
                 };
             });
 

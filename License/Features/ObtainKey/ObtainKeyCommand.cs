@@ -12,7 +12,10 @@ public class ObtainKeyCommand : ICommand<ObtainKeyResponse>
 public class ObtainKeyCommandHandler(IRepository<Domain.Aggregates.License> licenseRepository)
     : ICommandHandler<ObtainKeyCommand, ObtainKeyResponse>
 {
-    public async Task<ObtainKeyResponse> Handle(ObtainKeyCommand request, CancellationToken cancellationToken)
+    public async Task<ObtainKeyResponse> Handle(
+        ObtainKeyCommand request,
+        CancellationToken cancellationToken
+    )
     {
         var random = new Random();
         var chance = random.NextDouble();
@@ -23,12 +26,20 @@ public class ObtainKeyCommandHandler(IRepository<Domain.Aggregates.License> lice
         {
             const string key = "EXTERNAL-SAMPLE-KEY-1234";
             var license = await licenseRepository.GetByIdAsync(request.LicenseId);
+            if (license == null)
+                throw new EntityNotFoundException(
+                    nameof(Domain.Aggregates.License),
+                    request.LicenseId
+                );
+
             license.KeyFromString(key);
             license.RaiseKeyObtainedFromPublisher();
         }
         else
         {
-            throw new ExternalServiceFailedException("External publisher service failed to obtain license key.");
+            throw new ExternalServiceFailedException(
+                "External publisher service failed to obtain license key."
+            );
         }
 
         return new ObtainKeyResponse();

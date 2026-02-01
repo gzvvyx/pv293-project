@@ -10,7 +10,10 @@ public record GetAllLicensesQuery : IQuery<GetAllLicensesResponse>;
 public class GetAllLicensesQueryHandler(IRepository<Domain.Aggregates.License> licenseRepository)
     : IQueryHandler<GetAllLicensesQuery, GetAllLicensesResponse>
 {
-    public async Task<GetAllLicensesResponse> Handle(GetAllLicensesQuery request, CancellationToken cancellationToken)
+    public async Task<GetAllLicensesResponse> Handle(
+        GetAllLicensesQuery request,
+        CancellationToken cancellationToken
+    )
     {
         var specification = new GetAllLicensesSpecification();
         var licenses = await licenseRepository.ListAsync(specification, cancellationToken);
@@ -19,14 +22,14 @@ public class GetAllLicensesQueryHandler(IRepository<Domain.Aggregates.License> l
         return response;
     }
 
-    private sealed class GetAllLicensesSpecification : Specification<Domain.Aggregates.License, LicenseDto>
+    private sealed class GetAllLicensesSpecification
+        : Specification<Domain.Aggregates.License, LicenseDto>
     {
         public GetAllLicensesSpecification()
         {
             Query
                 .AsNoTracking()
-                .Select(license => new LicenseDto
-                (
+                .Select(license => new LicenseDto(
                     license.Id,
                     license.OwnerId,
                     license.Name,
