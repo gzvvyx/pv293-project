@@ -14,7 +14,8 @@ public class MarkOrderAsPaidCommandHandler(IRepository<OrderAggregate> orderRepo
 {
     public async Task Handle(MarkOrderAsPaidCommand command, CancellationToken cancellationToken)
     {
-        var order = await orderRepository.GetByIdAsync(command.OrderId)
+        var order =
+            await orderRepository.GetByIdAsync(command.OrderId)
             ?? throw new InvalidOperationException("Order not found");
 
         order.MarkAsPaid();

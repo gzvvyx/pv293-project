@@ -23,7 +23,12 @@ public class OrderItem : Entity
     public Money UnitPrice { get; private set; }
     public int Quantity { get; private set; }
 
-    public static OrderItem Create(Guid productId, string productName, Money unitPrice, int quantity)
+    public static OrderItem Create(
+        Guid productId,
+        string productName,
+        Money unitPrice,
+        int quantity
+    )
     {
         if (quantity <= 0)
             throw new ArgumentException("Quantity must be greater than zero", nameof(quantity));

@@ -9,14 +9,10 @@ public class OrderAggregate : AggregateRoot
 {
     private readonly List<OrderItem> _items = [];
 
-    private OrderAggregate()
-    {
-    }
+    private OrderAggregate() { }
 
     private OrderAggregate(Guid id)
-        : base(id)
-    {
-    }
+        : base(id) { }
 
     public Guid? CustomerId { get; private set; }
     public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
@@ -35,11 +31,7 @@ public class OrderAggregate : AggregateRoot
         if (orderItems.Count == 0)
             throw new ArgumentException("Order must contain at least one item", nameof(items));
 
-        var order = new OrderAggregate
-        {
-            CustomerId = customerId,
-            PaymentType = paymentType,
-        };
+        var order = new OrderAggregate { CustomerId = customerId, PaymentType = paymentType };
 
         foreach (var item in orderItems)
             order._items.Add(item);

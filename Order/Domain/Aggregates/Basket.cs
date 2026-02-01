@@ -7,9 +7,7 @@ public class Basket : AggregateRoot
 {
     private readonly List<BasketItem> _items = [];
 
-    private Basket()
-    {
-    }
+    private Basket() { }
 
     private Basket(Guid id, Guid? customerId)
         : base(id)
@@ -22,7 +20,9 @@ public class Basket : AggregateRoot
 
     public static Basket Create(Guid? basketId = null, Guid? customerId = null)
     {
-        return basketId.HasValue ? new Basket(basketId.Value, customerId) : new Basket { CustomerId = customerId };
+        return basketId.HasValue
+            ? new Basket(basketId.Value, customerId)
+            : new Basket { CustomerId = customerId };
     }
 
     public void AddProduct(Product product, int quantity)
@@ -53,7 +53,8 @@ public class Basket : AggregateRoot
     {
         EnsureQuantityPositive(quantity);
 
-        var existingItem = _items.SingleOrDefault(i => i.ProductId == productId)
+        var existingItem =
+            _items.SingleOrDefault(i => i.ProductId == productId)
             ?? throw new InvalidOperationException("Product not found in basket");
 
         existingItem.SetQuantity(quantity);
@@ -63,7 +64,10 @@ public class Basket : AggregateRoot
     {
         return _items
             .Select(i => i.UnitPrice.MultiplyBy(i.Quantity))
-            .Aggregate(Money.Create(0, _items.FirstOrDefault()?.UnitPrice.Currency ?? "EUR"), (acc, next) => acc.Add(next));
+            .Aggregate(
+                Money.Create(0, _items.FirstOrDefault()?.UnitPrice.Currency ?? "EUR"),
+                (acc, next) => acc.Add(next)
+            );
     }
 
     private static void EnsureQuantityPositive(int quantity)

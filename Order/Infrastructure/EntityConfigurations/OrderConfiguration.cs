@@ -14,27 +14,36 @@ public class OrderConfiguration : IEntityTypeConfiguration<OrderAggregate>
         builder.Property(e => e.Status).IsRequired();
         builder.Property(e => e.CreatedAt).IsRequired();
 
-        builder.OwnsMany(o => o.Items, itemBuilder =>
-        {
-            itemBuilder.WithOwner().HasForeignKey("OrderId");
-            itemBuilder.Property<Guid>("Id");
-            itemBuilder.HasKey("Id");
+        builder.OwnsMany(
+            o => o.Items,
+            itemBuilder =>
+            {
+                itemBuilder.WithOwner().HasForeignKey("OrderId");
+                itemBuilder.Property<Guid>("Id");
+                itemBuilder.HasKey("Id");
 
-            itemBuilder.Property(i => i.ProductId).IsRequired();
-            itemBuilder.Property(i => i.ProductName).IsRequired().HasMaxLength(200);
-            itemBuilder.Property(i => i.Quantity).IsRequired();
+                itemBuilder.Property(i => i.ProductId).IsRequired();
+                itemBuilder.Property(i => i.ProductName).IsRequired().HasMaxLength(200);
+                itemBuilder.Property(i => i.Quantity).IsRequired();
 
-            itemBuilder.OwnsOne(
-                i => i.UnitPrice,
-                priceBuilder =>
-                {
-                    priceBuilder.Property(p => p.Amount).HasColumnName("Amount").HasPrecision(18, 2);
-                    priceBuilder.Property(p => p.Currency).HasColumnName("Currency").HasMaxLength(3);
-                }
-            );
+                itemBuilder.OwnsOne(
+                    i => i.UnitPrice,
+                    priceBuilder =>
+                    {
+                        priceBuilder
+                            .Property(p => p.Amount)
+                            .HasColumnName("Amount")
+                            .HasPrecision(18, 2);
+                        priceBuilder
+                            .Property(p => p.Currency)
+                            .HasColumnName("Currency")
+                            .HasMaxLength(3);
+                    }
+                );
 
-            itemBuilder.ToTable("OrderItems");
-        });
+                itemBuilder.ToTable("OrderItems");
+            }
+        );
 
         builder.ToTable("Orders");
     }

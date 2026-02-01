@@ -15,7 +15,8 @@ public class GetOrderByIdQueryHandler(IRepository<OrderAggregate> orderRepositor
 {
     public async Task<OrderDto> Handle(GetOrderByIdQuery query, CancellationToken cancellationToken)
     {
-        var order = await orderRepository.GetByIdAsync(query.OrderId)
+        var order =
+            await orderRepository.GetByIdAsync(query.OrderId)
             ?? throw new InvalidOperationException("Order not found");
 
         var total = order.Items.Count == 0 ? null : order.GetTotal();
@@ -26,8 +27,8 @@ public class GetOrderByIdQueryHandler(IRepository<OrderAggregate> orderRepositor
             CustomerId = order.CustomerId,
             PaymentType = order.PaymentType,
             Status = order.Status,
-            Items = order.Items
-                .Select(i => new OrderItemDto
+            Items = order
+                .Items.Select(i => new OrderItemDto
                 {
                     ProductId = i.ProductId,
                     ProductName = i.ProductName,

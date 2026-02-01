@@ -17,13 +17,18 @@ public class AddProductToBasketCommandHandler(
     IRepository<Product> productRepository
 ) : ICommandHandler<AddProductToBasketCommand, Guid>
 {
-    public async Task<Guid> Handle(AddProductToBasketCommand command, CancellationToken cancellationToken)
+    public async Task<Guid> Handle(
+        AddProductToBasketCommand command,
+        CancellationToken cancellationToken
+    )
     {
         var existingBasket = await basketRepository.GetByIdAsync(command.BasketId);
         var isNew = existingBasket is null;
-        var basket = existingBasket ?? Domain.Aggregates.Basket.Create(command.BasketId, command.CustomerId);
+        var basket =
+            existingBasket ?? Domain.Aggregates.Basket.Create(command.BasketId, command.CustomerId);
 
-        var product = await productRepository.GetByIdAsync(command.ProductId)
+        var product =
+            await productRepository.GetByIdAsync(command.ProductId)
             ?? throw new InvalidOperationException("Product not found");
 
         basket.AddProduct(product, command.Quantity);

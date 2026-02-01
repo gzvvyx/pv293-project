@@ -48,11 +48,9 @@ public class BasketController : ControllerBase
         IMediator mediator
     )
     {
-        await mediator.Send(new RemoveProductFromBasketCommand
-        {
-            BasketId = basketId,
-            ProductId = productId,
-        });
+        await mediator.Send(
+            new RemoveProductFromBasketCommand { BasketId = basketId, ProductId = productId }
+        );
         return NoContent();
     }
 }

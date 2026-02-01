@@ -14,9 +14,13 @@ public class ChangeProductQuantityInBasketCommandHandler(
     IRepository<Domain.Aggregates.Basket> basketRepository
 ) : ICommandHandler<ChangeProductQuantityInBasketCommand>
 {
-    public async Task Handle(ChangeProductQuantityInBasketCommand command, CancellationToken cancellationToken)
+    public async Task Handle(
+        ChangeProductQuantityInBasketCommand command,
+        CancellationToken cancellationToken
+    )
     {
-        var basket = await basketRepository.GetByIdAsync(command.BasketId)
+        var basket =
+            await basketRepository.GetByIdAsync(command.BasketId)
             ?? throw new InvalidOperationException("Basket not found");
 
         basket.ChangeQuantity(command.ProductId, command.Quantity);

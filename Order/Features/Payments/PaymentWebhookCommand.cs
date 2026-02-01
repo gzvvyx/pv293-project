@@ -26,7 +26,8 @@ public class PaymentWebhookCommandHandler(
             cancellationToken
         );
 
-        var order = await orderRepository.GetByIdAsync(session.OrderId)
+        var order =
+            await orderRepository.GetByIdAsync(session.OrderId)
             ?? throw new InvalidOperationException("Order not found for payment session");
 
         if (session.Status == PaymentSessionStatus.Succeeded)

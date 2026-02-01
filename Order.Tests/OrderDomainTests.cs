@@ -44,7 +44,9 @@ public class OrderDomainTests
         order.MarkAsPaid();
 
         Assert.Equal(OrderStatus.Paid, order.Status);
-        var paidEvent = order.DomainEvents.OfType<Shared.Core.Domain.DomainEvents.OrderPaid>().Single();
+        var paidEvent = order
+            .DomainEvents.OfType<Shared.Core.Domain.DomainEvents.OrderPaid>()
+            .Single();
         Assert.Equal(order.Id, paidEvent.OrderId);
         Assert.Equal(order.CustomerId, paidEvent.CustomerId);
         Assert.Single(paidEvent.Items);
@@ -85,32 +87,76 @@ public class OrderDomainTests
         private readonly List<TEntity> _entities = [];
 
         public void Add(TEntity entity) => _entities.Add(entity);
+
         public void AddRange(IEnumerable<TEntity> entities) => _entities.AddRange(entities);
-        public Task<bool> AnyAsync(Ardalis.Specification.ISpecification<TEntity> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<int> CountAsync(Ardalis.Specification.ISpecification<TEntity> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<IEnumerable<TEntity>> FindAsync(System.Linq.Expressions.Expression<Func<TEntity, bool>> predicate) => Task.FromResult(_entities.Where(predicate.Compile()));
-        public Task<IEnumerable<TEntity>> GetAllAsync() => Task.FromResult<IEnumerable<TEntity>>(_entities);
-        public Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken) => Task.FromResult<IEnumerable<TEntity>>(_entities);
+
+        public Task<bool> AnyAsync(
+            Ardalis.Specification.ISpecification<TEntity> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task<int> CountAsync(
+            Ardalis.Specification.ISpecification<TEntity> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task<IEnumerable<TEntity>> FindAsync(
+            System.Linq.Expressions.Expression<Func<TEntity, bool>> predicate
+        ) => Task.FromResult(_entities.Where(predicate.Compile()));
+
+        public Task<IEnumerable<TEntity>> GetAllAsync() =>
+            Task.FromResult<IEnumerable<TEntity>>(_entities);
+
+        public Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken) =>
+            Task.FromResult<IEnumerable<TEntity>>(_entities);
+
         public Task<TEntity?> GetByIdAsync(Guid id)
         {
-            var entity = _entities.FirstOrDefault(e => (Guid)e!.GetType().GetProperty("Id")!.GetValue(e)! == id);
+            var entity = _entities.FirstOrDefault(e =>
+                (Guid)e!.GetType().GetProperty("Id")!.GetValue(e)! == id
+            );
             return Task.FromResult(entity);
         }
-        public Task<TEntity?> SingleOrDefaultAsync(System.Linq.Expressions.Expression<Func<TEntity, bool>> predicate) => Task.FromResult(_entities.SingleOrDefault(predicate.Compile()));
+
+        public Task<TEntity?> SingleOrDefaultAsync(
+            System.Linq.Expressions.Expression<Func<TEntity, bool>> predicate
+        ) => Task.FromResult(_entities.SingleOrDefault(predicate.Compile()));
+
         public void Remove(TEntity entity) => _entities.Remove(entity);
+
         public void RemoveRange(IEnumerable<TEntity> entities)
         {
-            foreach (var e in entities.ToList()) _entities.Remove(e);
+            foreach (var e in entities.ToList())
+                _entities.Remove(e);
         }
+
         public void Update(TEntity entity)
         {
             Remove(entity);
             Add(entity);
         }
-        public Task<TEntity?> FirstOrDefaultAsync(Ardalis.Specification.ISpecification<TEntity> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<IEnumerable<TEntity>> ListAsync(Ardalis.Specification.ISpecification<TEntity> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<TResult?> FirstOrDefaultAsync<TResult>(Ardalis.Specification.ISpecification<TEntity, TResult> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<IEnumerable<TResult>> ListAsync<TResult>(Ardalis.Specification.ISpecification<TEntity, TResult> specification, CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+
+        public Task<TEntity?> FirstOrDefaultAsync(
+            Ardalis.Specification.ISpecification<TEntity> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task<IEnumerable<TEntity>> ListAsync(
+            Ardalis.Specification.ISpecification<TEntity> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task<TResult?> FirstOrDefaultAsync<TResult>(
+            Ardalis.Specification.ISpecification<TEntity, TResult> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task<IEnumerable<TResult>> ListAsync<TResult>(
+            Ardalis.Specification.ISpecification<TEntity, TResult> specification,
+            CancellationToken cancellationToken = default
+        ) => throw new NotSupportedException();
+
+        public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
+            Task.CompletedTask;
     }
 }

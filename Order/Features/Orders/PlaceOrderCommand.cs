@@ -18,14 +18,21 @@ public class PlaceOrderCommandHandler(
 {
     public async Task<Guid> Handle(PlaceOrderCommand command, CancellationToken cancellationToken)
     {
-        var basket = await basketRepository.GetByIdAsync(command.BasketId)
+        var basket =
+            await basketRepository.GetByIdAsync(command.BasketId)
             ?? throw new InvalidOperationException("Basket not found");
 
-        var orderItems = basket.Items
-            .Select(i => OrderItem.Create(i.ProductId, i.ProductName, i.UnitPrice, i.Quantity))
+        var orderItems = basket
+            .Items.Select(i =>
+                OrderItem.Create(i.ProductId, i.ProductName, i.UnitPrice, i.Quantity)
+            )
             .ToList();
 
-        var order = OrderAggregate.Create(command.CustomerId ?? basket.CustomerId, orderItems, command.PaymentType);
+        var order = OrderAggregate.Create(
+            command.CustomerId ?? basket.CustomerId,
+            orderItems,
+            command.PaymentType
+        );
 
         orderRepository.Add(order);
         await orderRepository.SaveChangesAsync(cancellationToken);

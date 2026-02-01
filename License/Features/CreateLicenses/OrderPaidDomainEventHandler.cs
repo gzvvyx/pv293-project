@@ -4,9 +4,8 @@ using Shared.Core.Domain.Repositories;
 
 namespace License.Features.CreateLicenses;
 
-public class OrderPaidDomainEventHandler(
-    IRepository<Domain.Aggregates.License> licenseRepository
-) : INotificationHandler<OrderPaid>
+public class OrderPaidDomainEventHandler(IRepository<Domain.Aggregates.License> licenseRepository)
+    : INotificationHandler<OrderPaid>
 {
     public async Task Handle(OrderPaid notification, CancellationToken cancellationToken)
     {

@@ -16,7 +16,10 @@ public class OrderController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult> PlaceOrder([FromBody] PlaceOrderCommand command, IMediator mediator)
+    public async Task<ActionResult> PlaceOrder(
+        [FromBody] PlaceOrderCommand command,
+        IMediator mediator
+    )
     {
         var orderId = await mediator.Send(command);
         return Ok(orderId);

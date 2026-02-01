@@ -13,9 +13,13 @@ public class RemoveProductFromBasketCommandHandler(
     IRepository<Domain.Aggregates.Basket> basketRepository
 ) : ICommandHandler<RemoveProductFromBasketCommand>
 {
-    public async Task Handle(RemoveProductFromBasketCommand command, CancellationToken cancellationToken)
+    public async Task Handle(
+        RemoveProductFromBasketCommand command,
+        CancellationToken cancellationToken
+    )
     {
-        var basket = await basketRepository.GetByIdAsync(command.BasketId)
+        var basket =
+            await basketRepository.GetByIdAsync(command.BasketId)
             ?? throw new InvalidOperationException("Basket not found");
 
         basket.RemoveProduct(command.ProductId);

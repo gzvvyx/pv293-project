@@ -16,9 +16,13 @@ public class RequestPaymentCommandHandler(
     IPaymentGateway paymentGateway
 ) : ICommandHandler<RequestPaymentCommand, PaymentSessionDto>
 {
-    public async Task<PaymentSessionDto> Handle(RequestPaymentCommand command, CancellationToken cancellationToken)
+    public async Task<PaymentSessionDto> Handle(
+        RequestPaymentCommand command,
+        CancellationToken cancellationToken
+    )
     {
-        var order = await orderRepository.GetByIdAsync(command.OrderId)
+        var order =
+            await orderRepository.GetByIdAsync(command.OrderId)
             ?? throw new InvalidOperationException("Order not found");
 
         if (order.Status != OrderStatus.Placed)

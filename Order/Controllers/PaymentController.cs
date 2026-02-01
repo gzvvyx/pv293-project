@@ -16,7 +16,10 @@ public class PaymentController : ControllerBase
     }
 
     [HttpPost("webhook")]
-    public async Task<ActionResult> Webhook([FromBody] PaymentWebhookCommand command, IMediator mediator)
+    public async Task<ActionResult> Webhook(
+        [FromBody] PaymentWebhookCommand command,
+        IMediator mediator
+    )
     {
         await mediator.Send(command);
         return NoContent();
