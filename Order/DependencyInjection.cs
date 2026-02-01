@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Order.Infrastructure.Payments;
 
 namespace Order;
 
@@ -12,6 +13,7 @@ public static class DependencyInjection
         );
 
         services.AddValidatorsFromAssemblyContaining<OrderAssemblyMarker>();
+        services.AddSingleton<IPaymentGateway, InMemoryPaymentGateway>();
 
         return services;
     }

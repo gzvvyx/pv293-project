@@ -125,4 +125,9 @@ public class Repository<TEntity> : IRepository<TEntity>
     {
         return await Entities.ToListAsync(cancellationToken);
     }
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return Context.SaveChangesAsync(cancellationToken);
+    }
 }

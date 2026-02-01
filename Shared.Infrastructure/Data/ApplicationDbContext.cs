@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Order;
+using Order.Domain.Aggregates;
 using Shared.Core.Domain;
 
 namespace Shared.Infrastructure.Data;
@@ -27,6 +28,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     // public DbSet<Book> Books { get; set; }
     // public DbSet<Author> Authors { get; set; }
     // public DbSet<Loan> Loans { get; set; }
+
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<Basket> Baskets => Set<Basket>();
+    public DbSet<OrderAggregate> Orders => Set<OrderAggregate>();
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
