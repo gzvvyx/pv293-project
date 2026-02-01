@@ -19,13 +19,16 @@ public class License : AggregateRoot
     public LicenseStatus LicenseStatus { get; private set; } = LicenseStatus.Inactive;
     public List<Key> Keys { get; } = new();
 
-    public static License Create(string name, DateTime validFrom, DateTime validTo)
+    public static License Create(Guid ownerId, string name, DateTime validFrom, DateTime validTo)
     {
         var license = new License
         {
+            OwnerId = ownerId,
             Name = name,
             ValidFrom = validFrom,
-            ValidTo = validTo
+            ValidTo = validTo,
+            LicenseType = LicenseType.Internal,
+            LicenseStatus = LicenseStatus.Inactive
         };
 
         return license;
@@ -42,12 +45,19 @@ public class License : AggregateRoot
         });
     }
 
+    public void KeyFromString(string value)
+    {
+        var key = Key.Create(value);
+        Keys.Add(key);
+    }
+
     public Guid GenerateKey()
     {
         var key = Key.Create();
         Keys.Add(key);
         RaiseDomainEvent(new KeyGenerated
         {
+            LicenseId = Id,
             KeyId = key.Id
         });
         return key.Id;
@@ -56,6 +66,28 @@ public class License : AggregateRoot
     public void Activate()
     {
         LicenseStatus = LicenseStatus.Active;
-        RaiseDomainEvent(new LicenseActivated {});
+        RaiseDomainEvent(new LicenseActivated { LicenseId = Id });
+    }
+
+    public void Deactivate()
+    {
+        LicenseStatus = LicenseStatus.Inactive;
+        RaiseDomainEvent(new LicenseDeactivated { LicenseId = Id });
+    }
+
+    public bool IsExpired()
+    {
+        RaiseDomainEvent(new LicenseExpirationChecked { LicenseId = Id });
+        return DateTime.UtcNow > ValidTo;
+    }
+
+    public void RaiseCustomerNotifiedAboutLicenseExpiration()
+    {
+        RaiseDomainEvent(new CustomerNotifiedAboutLicenseExpiration());
+    }
+
+    public void RaiseKeyObtainedFromPublisher()
+    {
+        RaiseDomainEvent(new KeyObtainedFromPublisher());
     }
 }

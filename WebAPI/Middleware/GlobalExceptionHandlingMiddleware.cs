@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Shared.Core.Domain.Exceptions;
 
 namespace WebAPI.Middleware;
 
@@ -42,7 +43,9 @@ public class GlobalExceptionHandlingMiddleware(
             ),
             UnauthorizedAccessException unauthorizedAccessException =>
                 HandleUnauthorizedAccessException(context, unauthorizedAccessException),
-            _ => HandleGenericException(context, exception),
+            ExternalServiceFailedException externalServiceFailedException =>
+                HandleExternalServiceFailedException(context, externalServiceFailedException),
+            _ => HandleGenericException(context, exception)
         };
 
         await context.Response.WriteAsync(
@@ -73,7 +76,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "One or more validation errors occurred.",
             Status = StatusCodes.Status400BadRequest,
             Errors = errors,
-            Instance = context.Request.Path,
+            Instance = context.Request.Path
         };
     }
 
@@ -90,7 +93,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Bad Request",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path,
+            Instance = context.Request.Path
         };
     }
 
@@ -104,7 +107,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Invalid Argument",
             Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
-            Instance = context.Request.Path,
+            Instance = context.Request.Path
         };
     }
 
@@ -121,7 +124,23 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "Forbidden",
             Status = StatusCodes.Status403Forbidden,
             Detail = exception.Message,
-            Instance = context.Request.Path,
+            Instance = context.Request.Path
+        };
+    }
+
+    private static object HandleExternalServiceFailedException(
+        HttpContext context,
+        ExternalServiceFailedException exception)
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+
+        return new ProblemDetails
+        {
+            Type = "https://tools.ietf.org/html/rfc7231#section-6.6.1",
+            Title = "External Service Error",
+            Status = StatusCodes.Status500InternalServerError,
+            Detail = exception.Message,
+            Instance = context.Request.Path
         };
     }
 
@@ -135,7 +154,7 @@ public class GlobalExceptionHandlingMiddleware(
             Title = "An error occurred while processing your request.",
             Status = StatusCodes.Status500InternalServerError,
             Detail = "An unexpected error occurred. Please try again later.",
-            Instance = context.Request.Path,
+            Instance = context.Request.Path
         };
     }
 }

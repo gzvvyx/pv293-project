@@ -15,7 +15,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     private readonly IMediator? _mediator;
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options) { }
+        : base(options)
+    {
+    }
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IMediator mediator)
         : base(options)
@@ -30,10 +32,12 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        var result = await base.SaveChangesAsync(cancellationToken);
+
         if (_mediator != null)
             await PublishDomainEvents(cancellationToken);
 
-        return await base.SaveChangesAsync(cancellationToken);
+        return result;
     }
 
     private async Task PublishDomainEvents(CancellationToken cancellationToken)
@@ -41,7 +45,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
         var aggregates = ChangeTracker
             .Entries<AggregateRoot>()
             .Select(e => e.Entity)
-            .Where(e => e.DomainEvents.Count != 0)
+            .Where(e => e.DomainEvents.Any())
             .ToList();
 
         var domainEvents = aggregates.SelectMany(e => e.DomainEvents).ToList();

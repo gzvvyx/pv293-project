@@ -9,6 +9,9 @@ public class KeyGeneratedHandler(IMediator mediator) : IDomainEventHandler<KeyGe
 {
     public async Task Handle(KeyGenerated notification, CancellationToken cancellationToken)
     {
-        await mediator.Send(new ActivateLicenseCommand(), cancellationToken);
+        await mediator.Send(new ActivateLicenseCommand
+        {
+            LicenseId = notification.LicenseId
+        }, cancellationToken);
     }
 }

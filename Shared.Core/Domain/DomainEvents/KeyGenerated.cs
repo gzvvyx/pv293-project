@@ -4,5 +4,6 @@ namespace Shared.Core.Domain.DomainEvents;
 
 public class KeyGenerated : IDomainEvent
 {
-    public Guid KeyId { get; set; }
+    public required Guid LicenseId { get; set; }
+    public required Guid KeyId { get; set; }
 }

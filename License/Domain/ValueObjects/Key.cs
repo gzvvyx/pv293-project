@@ -17,4 +17,12 @@ public class Key : Entity
             Value = Guid.NewGuid().ToString("N").ToUpper()
         };
     }
+
+    public static Key Create(string value)
+    {
+        return new Key
+        {
+            Value = value
+        };
+    }
 }

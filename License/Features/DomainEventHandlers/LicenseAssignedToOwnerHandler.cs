@@ -1,5 +1,6 @@
 ﻿using License.Domain.Enums;
 using License.Features.GenerateKey;
+using License.Features.ObtainKey;
 using MediatR;
 using Shared.Core.Domain.CQRS;
 using Shared.Core.Domain.DomainEvents;
@@ -15,12 +16,11 @@ public class LicenseAssignedToOwnerHandler(IMediator mediator, IRepository<Domai
         var license = await licenseRepository.GetByIdAsync(notification.LicenseId);
 
         if (license.LicenseType == LicenseType.Internal)
-        {
-            await mediator.Send(new GenerateKeyCommand(), cancellationToken);
-        }
+            await mediator.Send(new GenerateKeyCommand
+            {
+                LicenseId = notification.LicenseId
+            }, cancellationToken);
         else
-        {
-            Console.WriteLine("calling external service");
-        }
+            await mediator.Send(new ObtainKeyCommand { LicenseId = notification.LicenseId }, cancellationToken);
     }
 }

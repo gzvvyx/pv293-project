@@ -49,6 +49,17 @@ public class AuthController : ControllerBase
         return CreatedAtAction(nameof(Register), new { id = response?.Id }, response);
     }
 
+    [HttpGet("GetCurrent_UserId")]
+    public async Task<IActionResult> GetCurrentUser()
+    {
+        // Extract ID from JWT ClaimTypes.NameIdentifier
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdClaim, out var userId))
+            return Unauthorized();
+
+        return Ok(userId);
+    }
+
     [Authorize]
     [HttpPost("Change_Password")]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)

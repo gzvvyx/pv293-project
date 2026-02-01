@@ -5,15 +5,18 @@ namespace License.Features.ActivateLicense;
 
 public class ActivateLicenseCommand : ICommand<ActivateLicenseResponse>
 {
-    public Guid LicenseId { get; set; }
+    public required Guid LicenseId { get; set; }
 }
 
-public class ActivateLicenseCommandHandler(IRepository<Domain.Aggregates.License> licenseRepository) : ICommandHandler<ActivateLicenseCommand, ActivateLicenseResponse>
+public class ActivateLicenseCommandHandler(IRepository<Domain.Aggregates.License> licenseRepository)
+    : ICommandHandler<ActivateLicenseCommand, ActivateLicenseResponse>
 {
-    public async Task<ActivateLicenseResponse> Handle(ActivateLicenseCommand request, CancellationToken cancellationToken)
+    public async Task<ActivateLicenseResponse> Handle(ActivateLicenseCommand request,
+        CancellationToken cancellationToken)
     {
         var license = await licenseRepository.GetByIdAsync(request.LicenseId);
         license.Activate();
+        await licenseRepository.SaveChangesAsync(cancellationToken);
 
         return new ActivateLicenseResponse(license.Id);
     }

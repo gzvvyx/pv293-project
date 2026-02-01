@@ -96,8 +96,15 @@ namespace Shared.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("LicenseStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LicenseType")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
                     b.Property<Guid?>("OwnerId")
@@ -259,6 +266,34 @@ namespace Shared.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Product");
+                });
+
+            modelBuilder.Entity("License.Domain.Aggregates.License", b =>
+                {
+                    b.OwnsMany("License.Domain.ValueObjects.Key", "Keys", b1 =>
+                        {
+                            b1.Property<Guid>("Id")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<Guid>("LicenseId")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("TEXT");
+
+                            b1.HasKey("Id");
+
+                            b1.HasIndex("LicenseId");
+
+                            b1.ToTable("Keys", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("LicenseId");
+                        });
+
+                    b.Navigation("Keys");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>

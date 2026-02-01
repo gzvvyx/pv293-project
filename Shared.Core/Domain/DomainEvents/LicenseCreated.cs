@@ -4,5 +4,5 @@ namespace Shared.Core.Domain.DomainEvents;
 
 public class LicenseCreated : IDomainEvent
 {
-    public Guid LicenseId { get; set; }
+    public required Guid LicenseId { get; set; }
 }

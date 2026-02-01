@@ -1,0 +1,3 @@
+﻿namespace License.Features.NotifyCustomerAboutLicenseExpiration;
+
+public record NotifyCustomerAboutLicenseExpirationResponse();

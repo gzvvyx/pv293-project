@@ -22,12 +22,4 @@
     <ItemGroup>
         <ProjectReference Include="..\Shared.Core\Shared.Core.csproj"/>
     </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Features\DeactivateLicense\" />
-        <Folder Include="Features\ExpireLicense\" />
-        <Folder Include="Features\NotifyCustomerAboutLicenseExpiration\" />
-        <Folder Include="Features\ObtainKey\"/>
-        <Folder Include="Features\RenewLicense\" />
-    </ItemGroup>
 </Project>

@@ -25,6 +25,7 @@ public interface IRepository<TEntity>
         ISpecification<TEntity> specification,
         CancellationToken cancellationToken = default
     );
+
     Task<int> CountAsync(
         ISpecification<TEntity> specification,
         CancellationToken cancellationToken = default
@@ -47,4 +48,5 @@ public interface IRepository<TEntity>
     void RemoveRange(IEnumerable<TEntity> entities);
 
     void Update(TEntity entity);
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

@@ -4,6 +4,6 @@ namespace Shared.Core.Domain.DomainEvents;
 
 public class LicenseAssignedToOwner : IDomainEvent
 {
-    public Guid LicenseId { get; set; }
-    public Guid OwnerId { get; set; }
+    public required Guid LicenseId { get; set; }
+    public required Guid OwnerId { get; set; }
 }

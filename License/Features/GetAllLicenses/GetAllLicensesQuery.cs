@@ -1,4 +1,5 @@
 ﻿using Ardalis.Specification;
+using License.Dtos;
 using Shared.Core.Domain.CQRS;
 using Shared.Core.Domain.Repositories;
 
@@ -30,7 +31,8 @@ public class GetAllLicensesQueryHandler(IRepository<Domain.Aggregates.License> l
                     license.OwnerId,
                     license.Name,
                     license.ValidFrom,
-                    license.ValidTo
+                    license.ValidTo,
+                    license.Keys
                 ));
         }
     }

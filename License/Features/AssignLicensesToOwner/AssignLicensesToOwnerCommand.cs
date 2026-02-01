@@ -2,11 +2,11 @@
 using Shared.Core.Domain.CQRS;
 using Shared.Core.Domain.Repositories;
 
-namespace License.Features.AssignLicensesToCurrentUser;
+namespace License.Features.AssignLicensesToOwner;
 
 public class AssignLicensesToOwnerCommand : ICommand<AssignLicensesToOwnerResponse>
 {
-    public List<Guid> LicenseIds { get; set; } = new();
+    public required List<Guid> LicenseIds { get; set; } = new();
 }
 
 public class AssignLicensesToCurrentUserCommandHandler(

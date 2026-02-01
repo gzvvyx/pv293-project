@@ -121,6 +121,11 @@ public class Repository<TEntity> : IRepository<TEntity>
         return await Entities.WithSpecification(specification).ToListAsync(cancellationToken);
     }
 
+    public virtual async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        await Context.SaveChangesAsync(cancellationToken);
+    }
+
     public virtual async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken)
     {
         return await Entities.ToListAsync(cancellationToken);

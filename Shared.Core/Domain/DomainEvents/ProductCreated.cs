@@ -4,5 +4,5 @@ namespace Shared.Core.Domain.DomainEvents;
 
 public class ProductCreated : IDomainEvent
 {
-    public Guid ProductId { get; set; }
+    public required Guid ProductId { get; set; }
 }
