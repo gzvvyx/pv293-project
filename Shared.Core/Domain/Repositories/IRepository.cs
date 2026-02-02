@@ -25,7 +25,6 @@ public interface IRepository<TEntity>
         ISpecification<TEntity> specification,
         CancellationToken cancellationToken = default
     );
-
     Task<int> CountAsync(
         ISpecification<TEntity> specification,
         CancellationToken cancellationToken = default

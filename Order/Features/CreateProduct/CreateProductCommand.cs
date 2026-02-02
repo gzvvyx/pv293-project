@@ -23,6 +23,7 @@ public class CreateProductCommandHandler(IRepository<Product> productRepository)
         var product = Product.Create(command.Name, command.Description, command.Price);
 
         productRepository.Add(product);
+        await productRepository.SaveChangesAsync(cancellationToken);
 
         return product.Id;
     }
