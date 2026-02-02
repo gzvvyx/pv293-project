@@ -20,6 +20,12 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
         if (user == null || !await userManager.CheckPasswordAsync(user, request.Password))
             return new Result<LoginResponse>(Error.Unauthorized("Invalid email or password."));
 
+        if (user.BasketId == Guid.Empty)
+        {
+            user.BasketId = Guid.NewGuid();
+            await userManager.UpdateAsync(user);
+        }
+
         var jwtSettings = configuration.GetSection("JwtSettings");
         var expiration = DateTime.UtcNow.AddMinutes(
             Convert.ToDouble(jwtSettings["ExpirationMinutes"])
@@ -27,7 +33,13 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
 
         var token = GenerateJwtToken(user, expiration, jwtSettings);
 
-        var response = new LoginResponse(token, user.Email!, user.FullName, expiration);
+        var response = new LoginResponse(
+            token,
+            user.Email!,
+            user.FullName,
+            expiration,
+            user.BasketId
+        );
 
         return new Result<LoginResponse>(response);
     }
@@ -47,6 +59,7 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
             new(ClaimTypes.Email, user.Email!),
             new(ClaimTypes.Name, user.FullName),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new(LoginConstants.BasketIdClaimType, user.BasketId.ToString()),
         };
 
         var token = new JwtSecurityToken(

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Order.Features.Basket;
@@ -8,11 +9,23 @@ namespace Order.Controllers;
 [Route("api/[controller]")]
 public class BasketController : ControllerBase
 {
+    private const string BasketIdClaimType = "basket_id";
+
     [HttpGet("{basketId}")]
     public async Task<ActionResult> GetBasket([FromRoute] Guid basketId, IMediator mediator)
     {
         var result = await mediator.Send(new GetBasketByIdQuery { BasketId = basketId });
         return Ok(result);
+    }
+
+    [HttpGet("current-id")]
+    public ActionResult GetCurrentBasketId()
+    {
+        var claimValue = User.FindFirst(BasketIdClaimType)?.Value;
+        if (Guid.TryParse(claimValue, out var basketId))
+            return Ok(new { basketId });
+
+        return Ok(new { basketId = Guid.NewGuid() });
     }
 
     [HttpPost("{basketId}/items")]
