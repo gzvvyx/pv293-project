@@ -14,10 +14,10 @@ namespace License.Tests.Application;
 
 public class CheckLicenseExpirationTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
-    private readonly IMediator _mediator;
     private readonly ICurrentUser _currentUser;
     private readonly ExpireLicenseCommandHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
+    private readonly IMediator _mediator;
 
     public CheckLicenseExpirationTests()
     {
@@ -33,6 +33,7 @@ public class CheckLicenseExpirationTests
         // Arrange
         var customerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-2),
@@ -76,6 +77,7 @@ public class CheckLicenseExpirationTests
         // Arrange
         var customerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -131,6 +133,7 @@ public class CheckLicenseExpirationTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -159,6 +162,7 @@ public class CheckLicenseExpirationTests
         var customerId = Guid.NewGuid();
         // License that expired exactly at current moment (UtcNow is already past ValidTo)
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-1),

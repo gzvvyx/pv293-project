@@ -10,11 +10,11 @@ public class OrderPaidDomainEventHandler(IRepository<Domain.Aggregates.License> 
     public async Task Handle(OrderPaid notification, CancellationToken cancellationToken)
     {
         foreach (var item in notification.Items)
-        {
             for (var i = 0; i < item.Quantity; i++)
             {
                 var license = Domain.Aggregates.License.Create(
-                    ownerId: null,
+                    null,
+                    item.ProductId,
                     item.ProductName,
                     DateTime.UtcNow,
                     DateTime.UtcNow.AddYears(1)
@@ -25,7 +25,6 @@ public class OrderPaidDomainEventHandler(IRepository<Domain.Aggregates.License> 
 
                 licenseRepository.Add(license);
             }
-        }
 
         await licenseRepository.SaveChangesAsync(cancellationToken);
     }

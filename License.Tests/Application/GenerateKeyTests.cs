@@ -11,9 +11,9 @@ namespace License.Tests.Application;
 
 public class GenerateKeyTests
 {
+    private readonly GenerateKeyCommandHandler _handler;
     private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly IMediator _mediator;
-    private readonly GenerateKeyCommandHandler _handler;
 
     public GenerateKeyTests()
     {
@@ -27,6 +27,7 @@ public class GenerateKeyTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -74,6 +75,7 @@ public class GenerateKeyTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -100,6 +102,7 @@ public class GenerateKeyTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,

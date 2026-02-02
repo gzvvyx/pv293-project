@@ -10,9 +10,9 @@ namespace License.Tests.Application;
 
 public class NotifyCustomerAboutLicenseExpirationTests
 {
+    private readonly NotifyCustomerAboutLicenseCommandHandler _handler;
     private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly ILogger<NotifyCustomerAboutLicenseCommandHandler> _logger;
-    private readonly NotifyCustomerAboutLicenseCommandHandler _handler;
 
     public NotifyCustomerAboutLicenseExpirationTests()
     {
@@ -27,6 +27,7 @@ public class NotifyCustomerAboutLicenseExpirationTests
         // Arrange
         var customerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-2),
@@ -81,6 +82,7 @@ public class NotifyCustomerAboutLicenseExpirationTests
         // Arrange
         var customerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-2),

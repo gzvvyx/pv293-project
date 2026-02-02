@@ -17,7 +17,7 @@ public class LicenseTests
         var validTo = DateTime.UtcNow.AddYears(1);
 
         // Act
-        var license = LicenseAggregate.Create(ownerId, name, validFrom, validTo);
+        var license = LicenseAggregate.Create(ownerId, Guid.NewGuid(), name, validFrom, validTo);
 
         // Assert
         license.Should().NotBeNull();
@@ -38,6 +38,7 @@ public class LicenseTests
         var newOwnerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             initialOwnerId,
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -52,7 +53,7 @@ public class LicenseTests
         license.DomainEvents.Should().HaveCount(1);
         license.DomainEvents.First().Should().BeOfType<LicenseAssignedToOwner>();
         var domainEvent = license.DomainEvents.First() as LicenseAssignedToOwner;
-        domainEvent!.LicenseId.Should().Be((Guid)license.Id);
+        domainEvent!.LicenseId.Should().Be(license.Id);
         domainEvent.OwnerId.Should().Be(newOwnerId);
     }
 
@@ -61,6 +62,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -79,8 +81,8 @@ public class LicenseTests
         license.DomainEvents.Should().HaveCount(1);
         license.DomainEvents.First().Should().BeOfType<KeyGenerated>();
         var domainEvent = license.DomainEvents.First() as KeyGenerated;
-        domainEvent!.LicenseId.Should().Be((Guid)license.Id);
-        domainEvent.KeyId.Should().Be((Guid)keyId);
+        domainEvent!.LicenseId.Should().Be(license.Id);
+        domainEvent.KeyId.Should().Be(keyId);
     }
 
     [Fact]
@@ -88,6 +90,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -111,6 +114,7 @@ public class LicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -130,6 +134,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -152,6 +157,7 @@ public class LicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -166,7 +172,7 @@ public class LicenseTests
         license.DomainEvents.Should().HaveCount(1);
         license.DomainEvents.First().Should().BeOfType<LicenseActivated>();
         var domainEvent = license.DomainEvents.First() as LicenseActivated;
-        domainEvent!.LicenseId.Should().Be((Guid)license.Id);
+        domainEvent!.LicenseId.Should().Be(license.Id);
     }
 
     [Fact]
@@ -174,6 +180,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -190,7 +197,7 @@ public class LicenseTests
         license.DomainEvents.Should().HaveCount(1);
         license.DomainEvents.First().Should().BeOfType<LicenseDeactivated>();
         var domainEvent = license.DomainEvents.First() as LicenseDeactivated;
-        domainEvent!.LicenseId.Should().Be((Guid)license.Id);
+        domainEvent!.LicenseId.Should().Be(license.Id);
     }
 
     [Fact]
@@ -198,6 +205,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -220,6 +228,7 @@ public class LicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-2),
             DateTime.UtcNow.AddYears(-1)
@@ -241,6 +250,7 @@ public class LicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddDays(-30),
             DateTime.UtcNow.AddSeconds(5)
@@ -258,6 +268,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -279,6 +290,7 @@ public class LicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -298,6 +310,7 @@ public class LicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -320,11 +333,13 @@ public class LicenseTests
         // Arrange & Act
         var license1 = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "License 1",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license2 = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "License 2",
             DateTime.UtcNow,
@@ -344,6 +359,7 @@ public class LicenseTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             ownerId,
+            Guid.NewGuid(),
             "Production License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddMonths(6)

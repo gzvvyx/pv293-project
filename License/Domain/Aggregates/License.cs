@@ -10,6 +10,7 @@ public class License : AggregateRoot
     private License() { }
 
     public Guid? OwnerId { get; private set; }
+    public Guid ProductId { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public DateTime ValidFrom { get; private set; } = DateTime.UtcNow;
     public DateTime ValidTo { get; private set; } = DateTime.UtcNow;
@@ -17,11 +18,18 @@ public class License : AggregateRoot
     public LicenseStatus LicenseStatus { get; private set; } = LicenseStatus.Inactive;
     public List<Key> Keys { get; } = new();
 
-    public static License Create(Guid? ownerId, string name, DateTime validFrom, DateTime validTo)
+    public static License Create(
+        Guid? ownerId,
+        Guid productId,
+        string name,
+        DateTime validFrom,
+        DateTime validTo
+    )
     {
         var license = new License
         {
             OwnerId = ownerId,
+            ProductId = productId,
             Name = name,
             ValidFrom = validFrom,
             ValidTo = validTo,
@@ -79,5 +87,10 @@ public class License : AggregateRoot
     public void RaiseKeyObtainedFromPublisher()
     {
         RaiseDomainEvent(new KeyObtainedFromPublisher());
+    }
+
+    public void RaiseLicenseRenewalRequested()
+    {
+        RaiseDomainEvent(new LicenseRenewalRequested { ProductId = ProductId });
     }
 }

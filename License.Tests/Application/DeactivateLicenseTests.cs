@@ -11,8 +11,8 @@ namespace License.Tests.Application;
 
 public class DeactivateLicenseTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly DeactivateLicenseCommandHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public DeactivateLicenseTests()
     {
@@ -25,6 +25,7 @@ public class DeactivateLicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -71,6 +72,7 @@ public class DeactivateLicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -97,6 +99,7 @@ public class DeactivateLicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
