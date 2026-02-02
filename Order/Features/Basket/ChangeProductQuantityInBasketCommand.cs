@@ -24,7 +24,6 @@ public class ChangeProductQuantityInBasketCommandHandler(
             ?? throw new InvalidOperationException("Basket not found");
 
         basket.ChangeQuantity(command.ProductId, command.Quantity);
-        basketRepository.Update(basket);
         await basketRepository.SaveChangesAsync(cancellationToken);
     }
 }

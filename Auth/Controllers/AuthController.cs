@@ -23,19 +23,19 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("Login")]
-    public async Task<ActionResult> Login([FromBody] LoginRequest request)
+    public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         var command = new LoginCommand(request.Email, request.Password);
         var result = await _sender.Send(command);
 
         if (result.HasError(out var error, out var response) && error is not null)
-            MapError(error);
+            return MapError(error);
 
         return Ok(response);
     }
 
     [HttpPost("Register")]
-    public async Task<ActionResult<Guid>> Register([FromBody] RegisterRequest request)
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
         var command = new RegisterCommand(
             request.FirstName,
@@ -46,7 +46,7 @@ public class AuthController : ControllerBase
         var result = await _sender.Send(command);
 
         if (result.HasError(out var error, out var response) && error is not null)
-            MapError(error);
+            return MapError(error);
 
         return CreatedAtAction(nameof(Register), new { id = response?.Id }, response);
     }
