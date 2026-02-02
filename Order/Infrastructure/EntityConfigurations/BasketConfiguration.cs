@@ -40,7 +40,7 @@ public class BasketConfiguration : IEntityTypeConfiguration<Basket>
                 itemBuilder.Property(i => i.Quantity).IsRequired();
                 itemBuilder.ToTable("BasketItems");
             }
-        );
+        ).Navigation(b => b.Items).AutoInclude();
 
         builder.ToTable("Basket");
     }
