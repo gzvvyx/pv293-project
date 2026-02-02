@@ -14,6 +14,7 @@ public class OrderPaidDomainEventHandler(IRepository<Domain.Aggregates.License> 
             for (var i = 0; i < item.Quantity; i++)
             {
                 var license = Domain.Aggregates.License.Create(
+                    ownerId: null,
                     item.ProductName,
                     DateTime.UtcNow,
                     DateTime.UtcNow.AddYears(1)

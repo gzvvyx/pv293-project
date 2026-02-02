@@ -17,7 +17,7 @@ public class License : AggregateRoot
     public LicenseStatus LicenseStatus { get; private set; } = LicenseStatus.Inactive;
     public List<Key> Keys { get; } = new();
 
-    public static License Create(Guid ownerId, string name, DateTime validFrom, DateTime validTo)
+    public static License Create(Guid? ownerId, string name, DateTime validFrom, DateTime validTo)
     {
         var license = new License
         {
