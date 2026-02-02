@@ -33,7 +33,13 @@ public class LoginHandler(UserManager<ApplicationUser> userManager, IConfigurati
 
         var token = GenerateJwtToken(user, expiration, jwtSettings);
 
-        var response = new LoginResponse(token, user.Email!, user.FullName, expiration, user.BasketId);
+        var response = new LoginResponse(
+            token,
+            user.Email!,
+            user.FullName,
+            expiration,
+            user.BasketId
+        );
 
         return new Result<LoginResponse>(response);
     }

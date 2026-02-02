@@ -1,7 +1,7 @@
+using System.Security.Claims;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Order.Features.Basket;
-using System.Security.Claims;
 
 namespace Order.Controllers;
 
