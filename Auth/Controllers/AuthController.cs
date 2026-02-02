@@ -1,4 +1,5 @@
-﻿using Auth.Features.ChangeFirstName;
+﻿using System.Security.Claims;
+using Auth.Features.ChangeFirstName;
 using Auth.Features.ChangeLastName;
 using Auth.Features.ChangePassword;
 using Auth.Features.Login;
@@ -6,7 +7,7 @@ using Auth.Features.Register;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shared.Core.Abstractions;
+using Shared.Core.Domain.Abstractions;
 
 namespace Auth.Controllers;
 
@@ -28,9 +29,7 @@ public class AuthController : ControllerBase
         var result = await _sender.Send(command);
 
         if (result.HasError(out var error, out var response) && error is not null)
-        {
             MapError(error);
-        }
 
         return Ok(response);
     }
@@ -47,11 +46,20 @@ public class AuthController : ControllerBase
         var result = await _sender.Send(command);
 
         if (result.HasError(out var error, out var response) && error is not null)
-        {
             MapError(error);
-        }
 
         return CreatedAtAction(nameof(Register), new { id = response?.Id }, response);
+    }
+
+    [HttpGet("GetCurrent_UserId")]
+    public async Task<IActionResult> GetCurrentUser()
+    {
+        // Extract ID from JWT ClaimTypes.NameIdentifier
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdClaim, out var userId))
+            return Unauthorized();
+
+        return Ok(userId);
     }
 
     [Authorize]
@@ -59,7 +67,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)
     {
         // Extract ID from JWT ClaimTypes.NameIdentifier
-        var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!Guid.TryParse(userIdClaim, out var userId))
             return Unauthorized();
 
@@ -79,7 +87,7 @@ public class AuthController : ControllerBase
     [HttpPost("Change_FirstName")]
     public async Task<IActionResult> ChangeFirstName([FromBody] ChangeFirstNameRequest request)
     {
-        var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!Guid.TryParse(userIdClaim, out var userId))
             return Unauthorized();
 
@@ -92,7 +100,7 @@ public class AuthController : ControllerBase
     [HttpPost("Change_LastName")]
     public async Task<IActionResult> ChangeLastName([FromBody] ChangeLastNameRequest request)
     {
-        var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!Guid.TryParse(userIdClaim, out var userId))
             return Unauthorized();
 
@@ -101,12 +109,14 @@ public class AuthController : ControllerBase
         return result.HasError(out var error) ? MapError(error) : NoContent();
     }
 
-    private IActionResult MapError(Error error) =>
-        error.Type switch
+    private IActionResult MapError(Error error)
+    {
+        return error.Type switch
         {
             ErrorType.NotFound => NotFound(error),
             ErrorType.Validation => BadRequest(error),
             ErrorType.Unauthorized => Unauthorized(error),
             _ => StatusCode(500, error),
         };
+    }
 }

@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Shared.Core.Domain.Exceptions;
 
 namespace WebAPI.Middleware;
 
@@ -42,6 +43,12 @@ public class GlobalExceptionHandlingMiddleware(
             ),
             UnauthorizedAccessException unauthorizedAccessException =>
                 HandleUnauthorizedAccessException(context, unauthorizedAccessException),
+            ExternalServiceFailedException externalServiceFailedException =>
+                HandleExternalServiceFailedException(context, externalServiceFailedException),
+            EntityNotFoundException entityNotFoundException => HandleEntityNotFoundException(
+                context,
+                entityNotFoundException
+            ),
             _ => HandleGenericException(context, exception),
         };
 
@@ -120,6 +127,40 @@ public class GlobalExceptionHandlingMiddleware(
             Type = "https://tools.ietf.org/html/rfc7231#section-6.5.3",
             Title = "Forbidden",
             Status = StatusCodes.Status403Forbidden,
+            Detail = exception.Message,
+            Instance = context.Request.Path,
+        };
+    }
+
+    private static object HandleExternalServiceFailedException(
+        HttpContext context,
+        ExternalServiceFailedException exception
+    )
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+
+        return new ProblemDetails
+        {
+            Type = "https://tools.ietf.org/html/rfc7231#section-6.6.1",
+            Title = "External Service Error",
+            Status = StatusCodes.Status500InternalServerError,
+            Detail = exception.Message,
+            Instance = context.Request.Path,
+        };
+    }
+
+    private static object HandleEntityNotFoundException(
+        HttpContext context,
+        EntityNotFoundException exception
+    )
+    {
+        context.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+        return new ProblemDetails
+        {
+            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+            Title = "Entity Not Found",
+            Status = StatusCodes.Status400BadRequest,
             Detail = exception.Message,
             Instance = context.Request.Path,
         };

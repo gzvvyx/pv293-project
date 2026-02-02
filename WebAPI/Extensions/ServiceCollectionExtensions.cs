@@ -1,6 +1,7 @@
 ﻿using System.Security.Claims;
 using System.Text;
 using Auth.Domain.Aggregates;
+using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -113,13 +114,10 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddMediatorMiddleware(this IServiceCollection services)
+    public static IServiceCollection AddPipelineBehaviorMiddleware(this IServiceCollection services)
     {
-        services.AddMediatR(configuration =>
-        {
-            configuration.AddOpenBehavior(typeof(ValidationBehavior<,>));
-            configuration.AddOpenBehavior(typeof(TransactionalBehavior<,>));
-        });
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(TransactionalBehavior<,>));
 
         return services;
     }

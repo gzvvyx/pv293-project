@@ -1,7 +1,7 @@
 ﻿using Auth.Domain.Aggregates;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Shared.Core.Abstractions;
+using Shared.Core.Domain.Abstractions;
 
 namespace Auth.Features.Register;
 
@@ -15,9 +15,7 @@ public class RegisterHandler(UserManager<ApplicationUser> userManager)
     {
         var existingUser = await userManager.FindByEmailAsync(request.Email);
         if (existingUser != null)
-        {
             return new Result<RegisterResponse>(Error.Validation("Email is already in use."));
-        }
 
         var user = new ApplicationUser
         {

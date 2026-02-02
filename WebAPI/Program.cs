@@ -24,6 +24,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 
+builder.Services.AddPipelineBehaviorMiddleware();
+
 // Register modules
 builder.Services.AddAuthModule();
 builder.Services.AddLicenseModule();
