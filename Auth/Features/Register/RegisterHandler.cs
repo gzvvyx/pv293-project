@@ -24,6 +24,7 @@ public class RegisterHandler(UserManager<ApplicationUser> userManager)
             UserName = request.Email,
             FirstName = request.FirstName,
             LastName = request.LastName,
+            BasketId = Guid.NewGuid(),
         };
 
         var result = await userManager.CreateAsync(user, request.Password);
@@ -35,7 +36,7 @@ public class RegisterHandler(UserManager<ApplicationUser> userManager)
         }
 
         return new Result<RegisterResponse>(
-            new RegisterResponse(user.Id, user.Email!, user.FullName)
+            new RegisterResponse(user.Id, user.Email!, user.FullName, user.BasketId)
         );
     }
 }
