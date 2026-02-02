@@ -11,6 +11,11 @@ public class LicenseConfiguration : IEntityTypeConfiguration<Domain.Aggregates.L
         builder.Property(e => e.Name).IsRequired().HasMaxLength(200);
         builder.Property(e => e.ValidFrom).IsRequired();
         builder.Property(e => e.ValidTo).IsRequired();
+        //builder.Property(e => e.ProductId).IsRequired();
+        //builder.Property(e => e.OwnerId);
+        //builder.Property(e => e.LicenseType).IsRequired();
+        //builder.Property(e => e.LicenseStatus).IsRequired();
+
         builder.OwnsMany(
             e => e.Keys,
             keysBuilder =>

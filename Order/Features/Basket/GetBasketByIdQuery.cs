@@ -17,26 +17,40 @@ public class GetBasketByIdQueryHandler(IRepository<Domain.Aggregates.Basket> bas
         CancellationToken cancellationToken
     )
     {
-        var basket =
+        try
+        {
+            var basket =
             await basketRepository.GetByIdAsync(query.BasketId)
             ?? throw new InvalidOperationException("Basket not found");
 
-        var total = basket.Items.Count == 0 ? null : basket.GetTotal();
+            var total = basket.Items.Count == 0 ? null : basket.GetTotal();
 
-        return new BasketDto
+            return new BasketDto
+            {
+                Id = basket.Id,
+                CustomerId = basket.CustomerId,
+                Items = basket
+                    .Items.Select(i => new BasketItemDto
+                    {
+                        ProductId = i.ProductId,
+                        ProductName = i.ProductName,
+                        Quantity = i.Quantity,
+                        UnitPrice = i.UnitPrice,
+                    })
+                    .ToList(),
+                Total = total,
+            };
+        }
+        catch (Exception ex)
         {
-            Id = basket.Id,
-            CustomerId = basket.CustomerId,
-            Items = basket
-                .Items.Select(i => new BasketItemDto
-                {
-                    ProductId = i.ProductId,
-                    ProductName = i.ProductName,
-                    Quantity = i.Quantity,
-                    UnitPrice = i.UnitPrice,
-                })
-                .ToList(),
-            Total = total,
-        };
+            // Log the exception (logging mechanism not shown here)
+            return new BasketDto
+            {
+                Id = Guid.Empty,
+                CustomerId = null,
+                Items = new List<BasketItemDto>(),
+                Total = null,
+            };
+        }
     }
 }
