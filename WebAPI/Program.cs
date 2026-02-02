@@ -50,6 +50,10 @@ app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
 
+// Serve static files and default document for the demo UI
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 
 app.UseAuthentication();

@@ -1,6 +1,9 @@
 ﻿using Auth.Domain.Aggregates;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Order.Domain.Aggregates;
+using Order.Domain.ValueObjects.Money;
 using Shared.Core.Domain.Constants;
 
 namespace Shared.Infrastructure.Data;
@@ -24,6 +27,9 @@ public static class ApplicationDbInitializer
 
         // Seed users
         await SeedUsersAsync(userManager);
+
+        // Seed products for demo
+        await SeedProductsAsync(dbContext);
     }
 
     private static async Task SeedRolesAsync(RoleManager<IdentityRole<Guid>> roleManager)
@@ -87,5 +93,55 @@ public static class ApplicationDbInitializer
             if (result.Succeeded)
                 await userManager.AddToRolesAsync(userData.User, userData.Roles);
         }
+    }
+
+    private static async Task SeedProductsAsync(ApplicationDbContext dbContext)
+    {
+        // Only seed if no products exist
+        if (await dbContext.Set<Product>().AnyAsync())
+            return;
+
+        var products = new[]
+        {
+            Product.Create(
+                "Windows 11 Pro",
+                "Professional operating system with advanced features for business and power users",
+                Money.Create(199.99m, "EUR")
+            ),
+            Product.Create(
+                "Microsoft Office 365",
+                "Complete productivity suite including Word, Excel, PowerPoint, and more",
+                Money.Create(99.99m, "EUR")
+            ),
+            Product.Create(
+                "Visual Studio Professional",
+                "Full-featured IDE for professional developers with advanced debugging tools",
+                Money.Create(499.99m, "EUR")
+            ),
+            Product.Create(
+                "Adobe Photoshop",
+                "Industry-leading image editing and graphic design software",
+                Money.Create(299.99m, "EUR")
+            ),
+            Product.Create(
+                "Norton Antivirus Plus",
+                "Comprehensive security solution with real-time threat protection",
+                Money.Create(49.99m, "EUR")
+            ),
+            Product.Create(
+                "Cyberpunk 2077",
+                "Open-world action-adventure game set in a dystopian future",
+                Money.Create(59.99m, "EUR")
+            ),
+        };
+
+        foreach (var product in products)
+        {
+            // Clear domain events to avoid publishing during seeding
+            product.ClearDomainEvents();
+            dbContext.Set<Product>().Add(product);
+        }
+
+        await dbContext.SaveChangesAsync();
     }
 }
