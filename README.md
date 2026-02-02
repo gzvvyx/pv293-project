@@ -190,27 +190,6 @@ All architectural decisions are documented as ADRs in the `/doc/adr` directory. 
 - **Local**: Console output and `/logs/log-[date].txt`
 - **Docker**: Container logs via `docker-compose logs`
 
-## Contributing
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-Please ensure your code follows the project's coding standards and includes appropriate tests.
-
-## License
-
-This project is part of an academic assignment for PV293 Software Architectures course at Masaryk University.
-
-## Support
-
-If you encounter any issues or have questions:
-- Check the [documentation](./doc/) directory
-- Review [ADR decisions](./doc/adr/)
-- Open an issue in the project repository
-
 ## CI/CD
 
 The project uses GitLab CI/CD for automated testing and deployment. See `.gitlab-ci.yml` for pipeline configuration.
