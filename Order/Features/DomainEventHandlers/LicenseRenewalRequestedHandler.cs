@@ -9,7 +9,10 @@ namespace Order.Features.DomainEventHandlers;
 public class LicenseRenewalRequestedHandler(IMediator mediator, ICurrentUser currentUser)
     : IDomainEventHandler<LicenseRenewalRequested>
 {
-    public async Task Handle(LicenseRenewalRequested notification, CancellationToken cancellationToken)
+    public async Task Handle(
+        LicenseRenewalRequested notification,
+        CancellationToken cancellationToken
+    )
     {
         var basketId = currentUser.BasketId;
 
@@ -18,7 +21,7 @@ public class LicenseRenewalRequestedHandler(IMediator mediator, ICurrentUser cur
             BasketId = basketId,
             ProductId = notification.ProductId,
             Quantity = 1,
-            CustomerId = currentUser.UserId
+            CustomerId = currentUser.UserId,
         };
 
         await mediator.Send(addProductCommand, cancellationToken);
