@@ -2,6 +2,7 @@ using FluentAssertions;
 using License.Features.AssignLicensesToOwner;
 using NSubstitute;
 using Shared.Core.Domain;
+using Shared.Core.Domain.DomainEvents;
 using Shared.Core.Domain.Exceptions;
 using Shared.Core.Domain.Repositories;
 using LicenseAggregate = License.Domain.Aggregates.License;
@@ -10,9 +11,9 @@ namespace License.Tests.Application;
 
 public class AssignLicensesToOwnerTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly ICurrentUser _currentUser;
     private readonly AssignLicensesToCurrentUserCommandHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public AssignLicensesToOwnerTests()
     {
@@ -28,18 +29,21 @@ public class AssignLicensesToOwnerTests
         var currentUserId = Guid.NewGuid();
         var license1 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 1",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license2 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 2",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license3 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 3",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -113,6 +117,7 @@ public class AssignLicensesToOwnerTests
         var currentUserId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -133,6 +138,6 @@ public class AssignLicensesToOwnerTests
         // Assert
         license.DomainEvents.Should().HaveCount(1);
         var domainEvent = license.DomainEvents.First();
-        domainEvent.Should().BeOfType<Shared.Core.Domain.DomainEvents.LicenseAssignedToOwner>();
+        domainEvent.Should().BeOfType<LicenseAssignedToOwner>();
     }
 }

@@ -1,25 +1,25 @@
 using FluentAssertions;
-using License.Domain.Enums;
 using License.Features.DomainEventHandlers;
 using License.Features.GenerateKey;
 using License.Features.ObtainKey;
 using MediatR;
 using NSubstitute;
 using Shared.Core.Domain.DomainEvents;
+using Shared.Core.Domain.Exceptions;
 using Shared.Core.Domain.Repositories;
 using LicenseAggregate = License.Domain.Aggregates.License;
 
 namespace License.Tests.Application;
 
 /// <summary>
-/// Tests for the domain event handler that triggers when a license is assigned to an owner.
-/// This handler is responsible for initiating the key generation or obtainment process based on license type.
+///     Tests for the domain event handler that triggers when a license is assigned to an owner.
+///     This handler is responsible for initiating the key generation or obtainment process based on license type.
 /// </summary>
 public class LicenseAssignedToOwnerHandlerTests
 {
-    private readonly IMediator _mediator;
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly LicenseAssignedToOwnerHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
+    private readonly IMediator _mediator;
 
     public LicenseAssignedToOwnerHandlerTests()
     {
@@ -35,6 +35,7 @@ public class LicenseAssignedToOwnerHandlerTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             ownerId,
+            Guid.NewGuid(),
             "Internal License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -69,6 +70,7 @@ public class LicenseAssignedToOwnerHandlerTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             ownerId,
+            Guid.NewGuid(),
             "License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -107,7 +109,7 @@ public class LicenseAssignedToOwnerHandlerTests
         var act = async () => await _handler.Handle(domainEvent, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<Shared.Core.Domain.Exceptions.EntityNotFoundException>();
+        await act.Should().ThrowAsync<EntityNotFoundException>();
     }
 
     [Fact]
@@ -117,6 +119,7 @@ public class LicenseAssignedToOwnerHandlerTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             ownerId,
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)

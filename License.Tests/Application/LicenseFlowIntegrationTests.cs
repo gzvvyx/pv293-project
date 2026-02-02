@@ -6,6 +6,7 @@ using License.Features.CheckLicenseExpiration;
 using License.Features.DeactivateLicense;
 using License.Features.DomainEventHandlers;
 using License.Features.GenerateKey;
+using License.Features.NotifyCustomerAboutLicenseExpiration;
 using MediatR;
 using NSubstitute;
 using Shared.Core.Domain;
@@ -16,13 +17,14 @@ using LicenseAggregate = License.Domain.Aggregates.License;
 namespace License.Tests.Application;
 
 /// <summary>
-/// Integration tests that verify the complete flow of license operations and event handlers.
-/// These tests simulate real-world scenarios where commands trigger domain events which in turn trigger other commands.
+///     Integration tests that verify the complete flow of license operations and event handlers.
+///     These tests simulate real-world scenarios where commands trigger domain events which in turn trigger other
+///     commands.
 /// </summary>
 public class LicenseFlowIntegrationTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly ICurrentUser _currentUser;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public LicenseFlowIntegrationTests()
     {
@@ -44,6 +46,7 @@ public class LicenseFlowIntegrationTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -144,6 +147,7 @@ public class LicenseFlowIntegrationTests
         var customerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Expired License",
             DateTime.UtcNow.AddYears(-2),
             DateTime.UtcNow.AddYears(-1)
@@ -182,8 +186,8 @@ public class LicenseFlowIntegrationTests
         await mediator
             .Received(1)
             .Send(
-                Arg.Is<License.Features.NotifyCustomerAboutLicenseExpiration.NotifyCustomerAboutLicenseExpirationCommand>(
-                    cmd => cmd.LicenseId == license.Id && cmd.CustomerId == customerId
+                Arg.Is<NotifyCustomerAboutLicenseExpirationCommand>(cmd =>
+                    cmd.LicenseId == license.Id && cmd.CustomerId == customerId
                 ),
                 Arg.Any<CancellationToken>()
             );
@@ -206,18 +210,21 @@ public class LicenseFlowIntegrationTests
         var ownerId = Guid.NewGuid();
         var license1 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 1",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license2 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 2",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license3 = LicenseAggregate.Create(
             Guid.Empty,
+            Guid.NewGuid(),
             "License 3",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -256,6 +263,7 @@ public class LicenseFlowIntegrationTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -300,6 +308,7 @@ public class LicenseFlowIntegrationTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,

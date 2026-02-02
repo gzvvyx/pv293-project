@@ -9,13 +9,13 @@ using LicenseAggregate = License.Domain.Aggregates.License;
 namespace License.Tests.Application;
 
 /// <summary>
-/// Tests for ObtainKey command which simulates obtaining a key from an external service.
-/// Note: This command has a built-in 80% success rate due to simulated external service behavior.
+///     Tests for ObtainKey command which simulates obtaining a key from an external service.
+///     Note: This command has a built-in 80% success rate due to simulated external service behavior.
 /// </summary>
 public class ObtainKeyTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly ObtainKeyCommandHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public ObtainKeyTests()
     {
@@ -28,6 +28,7 @@ public class ObtainKeyTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -98,6 +99,7 @@ public class ObtainKeyTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,

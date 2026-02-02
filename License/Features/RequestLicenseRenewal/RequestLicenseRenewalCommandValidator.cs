@@ -1,8 +1,8 @@
 using FluentValidation;
 
-namespace License.Features.RenewLicense;
+namespace License.Features.RequestLicenseRenewal;
 
-public class RenewLicenseCommandValidator : AbstractValidator<RenewLicenseCommand>
+public class RequestLicenseRenewalCommandValidator : AbstractValidator<RequestLicenseRenewalCommand>
 {
     // RenewLicenseCommand currently has no properties to validate
     // Add validation rules here when properties are added to the command

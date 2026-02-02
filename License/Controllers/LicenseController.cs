@@ -4,10 +4,11 @@ using License.Features.CheckLicenseExpiration;
 using License.Features.DeactivateLicense;
 using License.Features.GenerateKey;
 using License.Features.GetAllLicenses;
+using License.Features.GetAllLicensesForCurrentUser;
 using License.Features.GetLicenseById;
 using License.Features.NotifyCustomerAboutLicenseExpiration;
 using License.Features.ObtainKey;
-using License.Features.RenewLicense;
+using License.Features.RequestLicenseRenewal;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -26,6 +27,16 @@ public class LicenseController : ControllerBase
     public async Task<ActionResult> GetAllLicenses(IMediator mediator)
     {
         var query = new GetAllLicensesQuery();
+        var licenses = await mediator.Send(query);
+        return Ok(licenses);
+    }
+
+    [HttpGet("GetAllLicensesForCurrentUser")]
+    [ProducesResponseType(typeof(GetAllLicensesForCurrentUserResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> GetAllLicensesForCurrentUser(IMediator mediator)
+    {
+        var query = new GetAllLicensesForCurrentUserQuery();
         var licenses = await mediator.Send(query);
         return Ok(licenses);
     }
@@ -139,14 +150,14 @@ public class LicenseController : ControllerBase
         return Ok(response);
     }
 
-    [HttpPost("RenewLicense")]
-    [ProducesResponseType(typeof(RenewLicenseResponse), StatusCodes.Status200OK)]
+    [HttpPost("RequestLicenseRenewal")]
+    [ProducesResponseType(typeof(RequestLicenseRenewalResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
-    public async Task<ActionResult> RenewLicense(
+    public async Task<ActionResult> RequestLicenseRenewal(
         IMediator mediator,
-        [FromBody] RenewLicenseCommand command
+        [FromBody] RequestLicenseRenewalCommand command
     )
     {
         var response = await mediator.Send(command);

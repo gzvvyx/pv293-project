@@ -11,8 +11,8 @@ namespace License.Tests.Application;
 
 public class ActivateLicenseTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly ActivateLicenseCommandHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public ActivateLicenseTests()
     {
@@ -25,6 +25,7 @@ public class ActivateLicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
@@ -70,6 +71,7 @@ public class ActivateLicenseTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -95,6 +97,7 @@ public class ActivateLicenseTests
     {
         // Arrange
         var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,

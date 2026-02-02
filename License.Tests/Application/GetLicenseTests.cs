@@ -12,8 +12,8 @@ namespace License.Tests.Application;
 
 public class GetLicenseByIdTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly GetLicenseByIdQueryHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public GetLicenseByIdTests()
     {
@@ -28,6 +28,7 @@ public class GetLicenseByIdTests
         var ownerId = Guid.NewGuid();
         var license = LicenseAggregate.Create(
             ownerId,
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -79,6 +80,7 @@ public class GetLicenseByIdTests
         // Arrange
         var license = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
@@ -98,8 +100,8 @@ public class GetLicenseByIdTests
 
 public class GetAllLicensesTests
 {
-    private readonly IRepository<LicenseAggregate> _licenseRepository;
     private readonly GetAllLicensesQueryHandler _handler;
+    private readonly IRepository<LicenseAggregate> _licenseRepository;
 
     public GetAllLicensesTests()
     {
@@ -113,17 +115,20 @@ public class GetAllLicensesTests
         // Arrange
         var license1 = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "License 1",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license2 = LicenseAggregate.Create(
             Guid.NewGuid(),
+            Guid.NewGuid(),
             "License 2",
             DateTime.UtcNow,
             DateTime.UtcNow.AddYears(1)
         );
         var license3 = LicenseAggregate.Create(
+            Guid.NewGuid(),
             Guid.NewGuid(),
             "License 3",
             DateTime.UtcNow,
@@ -134,7 +139,7 @@ public class GetAllLicensesTests
         // For unit tests, we need to mock the ListAsync with specification
         var licenses = new List<LicenseDto>
         {
-            new LicenseDto(
+            new(
                 license1.Id,
                 license1.OwnerId,
                 license1.Name,
@@ -142,7 +147,7 @@ public class GetAllLicensesTests
                 license1.ValidTo,
                 license1.Keys
             ),
-            new LicenseDto(
+            new(
                 license2.Id,
                 license2.OwnerId,
                 license2.Name,
@@ -150,7 +155,7 @@ public class GetAllLicensesTests
                 license2.ValidTo,
                 license2.Keys
             ),
-            new LicenseDto(
+            new(
                 license3.Id,
                 license3.OwnerId,
                 license3.Name,

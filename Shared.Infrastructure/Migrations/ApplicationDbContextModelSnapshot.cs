@@ -113,6 +113,9 @@ namespace Shared.Infrastructure.Migrations
                     b.Property<Guid?>("OwnerId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("ProductId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("ValidFrom")
                         .HasColumnType("TEXT");
 
