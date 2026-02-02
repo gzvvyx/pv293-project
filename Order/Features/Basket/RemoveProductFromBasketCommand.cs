@@ -23,7 +23,6 @@ public class RemoveProductFromBasketCommandHandler(
             ?? throw new InvalidOperationException("Basket not found");
 
         basket.RemoveProduct(command.ProductId);
-        basketRepository.Update(basket);
         await basketRepository.SaveChangesAsync(cancellationToken);
     }
 }

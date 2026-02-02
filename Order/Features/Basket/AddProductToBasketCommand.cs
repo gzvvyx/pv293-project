@@ -23,7 +23,6 @@ public class AddProductToBasketCommandHandler(
     )
     {
         var existingBasket = await basketRepository.GetByIdAsync(command.BasketId);
-        var isNew = existingBasket is null;
         var basket =
             existingBasket ?? Domain.Aggregates.Basket.Create(command.BasketId, command.CustomerId);
 
@@ -33,10 +32,8 @@ public class AddProductToBasketCommandHandler(
 
         basket.AddProduct(product, command.Quantity);
 
-        if (isNew)
+        if (existingBasket is null)
             basketRepository.Add(basket);
-        else
-            basketRepository.Update(basket);
 
         await basketRepository.SaveChangesAsync(cancellationToken);
 

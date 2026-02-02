@@ -24,15 +24,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
         _mediator = mediator;
     }
 
-    // TODO
-    // public DbSet<Book> Books { get; set; }
-    // public DbSet<Author> Authors { get; set; }
-    // public DbSet<Loan> Loans { get; set; }
-
-    public DbSet<Product> Products => Set<Product>();
-    public DbSet<Basket> Baskets => Set<Basket>();
-    public DbSet<OrderAggregate> Orders => Set<OrderAggregate>();
-
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         var result = await base.SaveChangesAsync(cancellationToken);
