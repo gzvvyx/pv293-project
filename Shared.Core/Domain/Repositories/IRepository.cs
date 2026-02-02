@@ -47,4 +47,6 @@ public interface IRepository<TEntity>
     void RemoveRange(IEnumerable<TEntity> entities);
 
     void Update(TEntity entity);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }
