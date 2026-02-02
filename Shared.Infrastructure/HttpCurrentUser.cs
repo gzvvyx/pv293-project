@@ -27,4 +27,17 @@ public sealed class HttpCurrentUser : ICurrentUser
             return Guid.Parse(value);
         }
     }
+
+    public Guid BasketId
+    {
+        get
+        {
+            var value = _http.HttpContext?.User?.FindFirst("basket_id")?.Value;
+
+            if (value is null)
+                throw new UnauthorizedAccessException();
+
+            return Guid.Parse(value);
+        }
+    }
 }
