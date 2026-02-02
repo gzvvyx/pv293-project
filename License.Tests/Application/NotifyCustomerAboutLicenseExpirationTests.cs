@@ -26,15 +26,19 @@ public class NotifyCustomerAboutLicenseExpirationTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow.AddYears(-2), DateTime.UtcNow.AddYears(-1)); // Expired
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow.AddYears(-2),
+            DateTime.UtcNow.AddYears(-1)
+        ); // Expired
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
         var command = new NotifyCustomerAboutLicenseExpirationCommand
         {
             CustomerId = customerId,
-            LicenseId = license.Id
+            LicenseId = license.Id,
         };
 
         // Act
@@ -59,14 +63,15 @@ public class NotifyCustomerAboutLicenseExpirationTests
         var command = new NotifyCustomerAboutLicenseExpirationCommand
         {
             CustomerId = customerId,
-            LicenseId = licenseId
+            LicenseId = licenseId,
         };
 
         // Act
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -75,8 +80,12 @@ public class NotifyCustomerAboutLicenseExpirationTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow.AddYears(-2), DateTime.UtcNow.AddYears(-1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow.AddYears(-2),
+            DateTime.UtcNow.AddYears(-1)
+        );
         license.Activate();
 
         var originalStatus = license.LicenseStatus;
@@ -87,7 +96,7 @@ public class NotifyCustomerAboutLicenseExpirationTests
         var command = new NotifyCustomerAboutLicenseExpirationCommand
         {
             CustomerId = customerId,
-            LicenseId = license.Id
+            LicenseId = license.Id,
         };
 
         // Act

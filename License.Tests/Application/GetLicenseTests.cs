@@ -1,3 +1,4 @@
+using Ardalis.Specification;
 using FluentAssertions;
 using License.Dtos;
 using License.Features.GetAllLicenses;
@@ -5,7 +6,6 @@ using License.Features.GetLicenseById;
 using NSubstitute;
 using Shared.Core.Domain.Exceptions;
 using Shared.Core.Domain.Repositories;
-using Ardalis.Specification;
 using LicenseAggregate = License.Domain.Aggregates.License;
 
 namespace License.Tests.Application;
@@ -26,8 +26,12 @@ public class GetLicenseByIdTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(ownerId, "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            ownerId,
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Add some keys
         license.GenerateKey();
@@ -64,7 +68,8 @@ public class GetLicenseByIdTests
         var act = async () => await _handler.Handle(query, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -72,8 +77,12 @@ public class GetLicenseByIdTests
     public async Task Handle_WithLicenseWithoutKeys_ShouldReturnEmptyKeysList()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
@@ -102,23 +111,60 @@ public class GetAllLicensesTests
     public async Task Handle_WithMultipleLicenses_ShouldReturnAllLicenses()
     {
         // Arrange
-        var license1 = LicenseAggregate.Create(Guid.NewGuid(), "License 1",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license2 = LicenseAggregate.Create(Guid.NewGuid(), "License 2",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license3 = LicenseAggregate.Create(Guid.NewGuid(), "License 3",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license1 = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "License 1",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license2 = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "License 2",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license3 = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "License 3",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Note: In a real test with database, this would use the specification
         // For unit tests, we need to mock the ListAsync with specification
         var licenses = new List<LicenseDto>
         {
-            new LicenseDto(license1.Id, license1.OwnerId, license1.Name, license1.ValidFrom, license1.ValidTo, license1.Keys),
-            new LicenseDto(license2.Id, license2.OwnerId, license2.Name, license2.ValidFrom, license2.ValidTo, license2.Keys),
-            new LicenseDto(license3.Id, license3.OwnerId, license3.Name, license3.ValidFrom, license3.ValidTo, license3.Keys)
+            new LicenseDto(
+                license1.Id,
+                license1.OwnerId,
+                license1.Name,
+                license1.ValidFrom,
+                license1.ValidTo,
+                license1.Keys
+            ),
+            new LicenseDto(
+                license2.Id,
+                license2.OwnerId,
+                license2.Name,
+                license2.ValidFrom,
+                license2.ValidTo,
+                license2.Keys
+            ),
+            new LicenseDto(
+                license3.Id,
+                license3.OwnerId,
+                license3.Name,
+                license3.ValidFrom,
+                license3.ValidTo,
+                license3.Keys
+            ),
         };
 
-        _licenseRepository.ListAsync(Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(), Arg.Any<CancellationToken>())
+        _licenseRepository
+            .ListAsync(
+                Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(),
+                Arg.Any<CancellationToken>()
+            )
             .Returns(licenses);
 
         var query = new GetAllLicensesQuery();
@@ -138,7 +184,11 @@ public class GetAllLicensesTests
     public async Task Handle_WithNoLicenses_ShouldReturnEmptyList()
     {
         // Arrange
-        _licenseRepository.ListAsync(Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(), Arg.Any<CancellationToken>())
+        _licenseRepository
+            .ListAsync(
+                Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(),
+                Arg.Any<CancellationToken>()
+            )
             .Returns(new List<LicenseDto>());
 
         var query = new GetAllLicensesQuery();
@@ -155,7 +205,11 @@ public class GetAllLicensesTests
     public async Task Handle_ShouldUseSpecificationToQueryLicenses()
     {
         // Arrange
-        _licenseRepository.ListAsync(Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(), Arg.Any<CancellationToken>())
+        _licenseRepository
+            .ListAsync(
+                Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(),
+                Arg.Any<CancellationToken>()
+            )
             .Returns(new List<LicenseDto>());
 
         var query = new GetAllLicensesQuery();
@@ -164,8 +218,11 @@ public class GetAllLicensesTests
         await _handler.Handle(query, CancellationToken.None);
 
         // Assert
-        await _licenseRepository.Received(1).ListAsync(
-            Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(),
-            Arg.Any<CancellationToken>());
+        await _licenseRepository
+            .Received(1)
+            .ListAsync(
+                Arg.Any<ISpecification<LicenseAggregate, LicenseDto>>(),
+                Arg.Any<CancellationToken>()
+            );
     }
 }

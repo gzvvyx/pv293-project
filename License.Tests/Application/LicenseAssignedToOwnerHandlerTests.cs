@@ -33,28 +33,31 @@ public class LicenseAssignedToOwnerHandlerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(ownerId, "Internal License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            ownerId,
+            "Internal License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
-        var domainEvent = new LicenseAssignedToOwner
-        {
-            LicenseId = license.Id,
-            OwnerId = ownerId
-        };
+        var domainEvent = new LicenseAssignedToOwner { LicenseId = license.Id, OwnerId = ownerId };
 
         // Act
         await _handler.Handle(domainEvent, CancellationToken.None);
 
         // Assert
-        await _mediator.Received(1).Send(
-            Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
 
-        await _mediator.DidNotReceive().Send(
-            Arg.Any<ObtainKeyCommand>(),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .DidNotReceive()
+            .Send(Arg.Any<ObtainKeyCommand>(), Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -64,26 +67,29 @@ public class LicenseAssignedToOwnerHandlerTests
         // Since there's no public API to set LicenseType to External,
         // we need to work with the behavior as designed
         var ownerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(ownerId, "License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            ownerId,
+            "License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Note: Based on the code, licenses are created as Internal by default
         // This test documents the current behavior
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
-        var domainEvent = new LicenseAssignedToOwner
-        {
-            LicenseId = license.Id,
-            OwnerId = ownerId
-        };
+        var domainEvent = new LicenseAssignedToOwner { LicenseId = license.Id, OwnerId = ownerId };
 
         // Act
         await _handler.Handle(domainEvent, CancellationToken.None);
 
         // Assert - Since all licenses are Internal, GenerateKey should be called
-        await _mediator.Received(1).Send(
-            Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
     }
 
     [Fact]
@@ -95,11 +101,7 @@ public class LicenseAssignedToOwnerHandlerTests
 
         _licenseRepository.GetByIdAsync(licenseId).Returns((LicenseAggregate?)null);
 
-        var domainEvent = new LicenseAssignedToOwner
-        {
-            LicenseId = licenseId,
-            OwnerId = ownerId
-        };
+        var domainEvent = new LicenseAssignedToOwner { LicenseId = licenseId, OwnerId = ownerId };
 
         // Act
         var act = async () => await _handler.Handle(domainEvent, CancellationToken.None);
@@ -113,16 +115,16 @@ public class LicenseAssignedToOwnerHandlerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(ownerId, "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            ownerId,
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
-        var domainEvent = new LicenseAssignedToOwner
-        {
-            LicenseId = license.Id,
-            OwnerId = ownerId
-        };
+        var domainEvent = new LicenseAssignedToOwner { LicenseId = license.Id, OwnerId = ownerId };
 
         // Act
         await _handler.Handle(domainEvent, CancellationToken.None);

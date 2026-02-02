@@ -26,9 +26,24 @@ public class AssignLicensesToOwnerTests
     {
         // Arrange
         var currentUserId = Guid.NewGuid();
-        var license1 = LicenseAggregate.Create(Guid.Empty, "License 1", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license2 = LicenseAggregate.Create(Guid.Empty, "License 2", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license3 = LicenseAggregate.Create(Guid.Empty, "License 3", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license1 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 1",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license2 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 2",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license3 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 3",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         var licenseIds = new List<Guid> { license1.Id, license2.Id, license3.Id };
 
@@ -61,13 +76,17 @@ public class AssignLicensesToOwnerTests
         _currentUser.UserId.Returns(Guid.NewGuid());
         _licenseRepository.GetByIdAsync(licenseId).Returns((LicenseAggregate?)null);
 
-        var command = new AssignLicensesToOwnerCommand { LicenseIds = new List<Guid> { licenseId } };
+        var command = new AssignLicensesToOwnerCommand
+        {
+            LicenseIds = new List<Guid> { licenseId },
+        };
 
         // Act
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -92,13 +111,21 @@ public class AssignLicensesToOwnerTests
     {
         // Arrange
         var currentUserId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.Empty, "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.Empty,
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents(); // Clear creation events
 
         _currentUser.UserId.Returns(currentUserId);
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
-        var command = new AssignLicensesToOwnerCommand { LicenseIds = new List<Guid> { license.Id } };
+        var command = new AssignLicensesToOwnerCommand
+        {
+            LicenseIds = new List<Guid> { license.Id },
+        };
 
         // Act
         await _handler.Handle(command, CancellationToken.None);

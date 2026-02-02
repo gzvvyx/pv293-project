@@ -36,7 +36,12 @@ public class LicenseTests
         // Arrange
         var initialOwnerId = Guid.NewGuid();
         var newOwnerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(initialOwnerId, "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            initialOwnerId,
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -55,7 +60,12 @@ public class LicenseTests
     public void GenerateKey_ShouldAddKeyToKeysListAndRaiseDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -77,7 +87,12 @@ public class LicenseTests
     public void GenerateKey_MultipleTimes_ShouldAddMultipleKeys()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Act
         _ = license.GenerateKey();
@@ -94,7 +109,12 @@ public class LicenseTests
     public void KeyFromString_ShouldAddKeyWithSpecifiedValue()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         var keyValue = "CUSTOM-KEY-VALUE-12345";
 
         // Act
@@ -109,7 +129,12 @@ public class LicenseTests
     public void KeyFromString_MultipleTimes_ShouldAddMultipleKeys()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Act
         license.KeyFromString("KEY-1");
@@ -125,7 +150,12 @@ public class LicenseTests
     public void Activate_ShouldSetStatusToActiveAndRaiseDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -143,7 +173,12 @@ public class LicenseTests
     public void Deactivate_ShouldSetStatusToInactiveAndRaiseDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.Activate();
         license.ClearDomainEvents();
 
@@ -166,7 +201,8 @@ public class LicenseTests
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow,
-            DateTime.UtcNow.AddYears(1));
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -186,7 +222,8 @@ public class LicenseTests
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddYears(-2),
-            DateTime.UtcNow.AddYears(-1));
+            DateTime.UtcNow.AddYears(-1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -206,7 +243,8 @@ public class LicenseTests
             Guid.NewGuid(),
             "Test License",
             DateTime.UtcNow.AddDays(-30),
-            DateTime.UtcNow.AddSeconds(5)); // Valid for 5 more seconds
+            DateTime.UtcNow.AddSeconds(5)
+        ); // Valid for 5 more seconds
 
         // Act
         var isExpired = license.IsExpired();
@@ -219,7 +257,12 @@ public class LicenseTests
     public void RaiseCustomerNotifiedAboutLicenseExpiration_ShouldRaiseDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -234,7 +277,12 @@ public class LicenseTests
     public void RaiseKeyObtainedFromPublisher_ShouldRaiseDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         // Act
@@ -249,7 +297,12 @@ public class LicenseTests
     public void ClearDomainEvents_ShouldRemoveAllDomainEvents()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.Activate();
         license.GenerateKey();
         license.AssignOwner(Guid.NewGuid());
@@ -265,8 +318,18 @@ public class LicenseTests
     public void License_WhenCreated_ShouldHaveUniqueId()
     {
         // Arrange & Act
-        var license1 = LicenseAggregate.Create(Guid.NewGuid(), "License 1", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license2 = LicenseAggregate.Create(Guid.NewGuid(), "License 2", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license1 = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "License 1",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license2 = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "License 2",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         // Assert
         license1.Id.Should().NotBe(Guid.Empty);
@@ -283,7 +346,8 @@ public class LicenseTests
             ownerId,
             "Production License",
             DateTime.UtcNow,
-            DateTime.UtcNow.AddMonths(6));
+            DateTime.UtcNow.AddMonths(6)
+        );
 
         // Act & Assert - Initial state
         license.LicenseStatus.Should().Be(LicenseStatus.Inactive);

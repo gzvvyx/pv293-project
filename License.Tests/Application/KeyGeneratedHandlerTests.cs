@@ -29,19 +29,18 @@ public class KeyGeneratedHandlerTests
         var licenseId = Guid.NewGuid();
         var keyId = Guid.NewGuid();
 
-        var domainEvent = new KeyGenerated
-        {
-            LicenseId = licenseId,
-            KeyId = keyId
-        };
+        var domainEvent = new KeyGenerated { LicenseId = licenseId, KeyId = keyId };
 
         // Act
         await _handler.Handle(domainEvent, CancellationToken.None);
 
         // Assert
-        await _mediator.Received(1).Send(
-            Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId),
+                Arg.Any<CancellationToken>()
+            );
     }
 
     [Fact]
@@ -62,32 +61,37 @@ public class KeyGeneratedHandlerTests
         await _handler.Handle(event3, CancellationToken.None);
 
         // Assert
-        await _mediator.Received(3).Send(
-            Arg.Any<ActivateLicenseCommand>(),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(3)
+            .Send(Arg.Any<ActivateLicenseCommand>(), Arg.Any<CancellationToken>());
 
-        await _mediator.Received(1).Send(
-            Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId1),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId1),
+                Arg.Any<CancellationToken>()
+            );
 
-        await _mediator.Received(1).Send(
-            Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId2),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId2),
+                Arg.Any<CancellationToken>()
+            );
 
-        await _mediator.Received(1).Send(
-            Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId3),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == licenseId3),
+                Arg.Any<CancellationToken>()
+            );
     }
 
     [Fact]
     public async Task Handle_ShouldRespectCancellationToken()
     {
         // Arrange
-        var domainEvent = new KeyGenerated
-        {
-            LicenseId = Guid.NewGuid(),
-            KeyId = Guid.NewGuid()
-        };
+        var domainEvent = new KeyGenerated { LicenseId = Guid.NewGuid(), KeyId = Guid.NewGuid() };
 
         var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
@@ -96,8 +100,11 @@ public class KeyGeneratedHandlerTests
         await _handler.Handle(domainEvent, cancellationToken);
 
         // Assert
-        await _mediator.Received(1).Send(
-            Arg.Any<ActivateLicenseCommand>(),
-            Arg.Is<CancellationToken>(ct => ct == cancellationToken));
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Any<ActivateLicenseCommand>(),
+                Arg.Is<CancellationToken>(ct => ct == cancellationToken)
+            );
     }
 }

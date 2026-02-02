@@ -32,8 +32,12 @@ public class CheckLicenseExpirationTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow.AddYears(-2), DateTime.UtcNow.AddYears(-1)); // Expired
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow.AddYears(-2),
+            DateTime.UtcNow.AddYears(-1)
+        ); // Expired
 
         _currentUser.UserId.Returns(customerId);
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -48,15 +52,22 @@ public class CheckLicenseExpirationTests
         response.LicenseExpired.Should().BeTrue();
 
         // Verify deactivate command was sent
-        await _mediator.Received(1).Send(
-            Arg.Is<DeactivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<DeactivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
 
         // Verify notification command was sent
-        await _mediator.Received(1).Send(
-            Arg.Is<NotifyCustomerAboutLicenseExpirationCommand>(cmd =>
-                cmd.LicenseId == license.Id && cmd.CustomerId == customerId),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(
+                Arg.Is<NotifyCustomerAboutLicenseExpirationCommand>(cmd =>
+                    cmd.LicenseId == license.Id && cmd.CustomerId == customerId
+                ),
+                Arg.Any<CancellationToken>()
+            );
     }
 
     [Fact]
@@ -64,8 +75,12 @@ public class CheckLicenseExpirationTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1)); // Valid
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        ); // Valid
 
         _currentUser.UserId.Returns(customerId);
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -80,13 +95,16 @@ public class CheckLicenseExpirationTests
         response.LicenseExpired.Should().BeFalse();
 
         // Verify no commands were sent
-        await _mediator.DidNotReceive().Send(
-            Arg.Any<DeactivateLicenseCommand>(),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .DidNotReceive()
+            .Send(Arg.Any<DeactivateLicenseCommand>(), Arg.Any<CancellationToken>());
 
-        await _mediator.DidNotReceive().Send(
-            Arg.Any<NotifyCustomerAboutLicenseExpirationCommand>(),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .DidNotReceive()
+            .Send(
+                Arg.Any<NotifyCustomerAboutLicenseExpirationCommand>(),
+                Arg.Any<CancellationToken>()
+            );
     }
 
     [Fact]
@@ -102,7 +120,8 @@ public class CheckLicenseExpirationTests
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -110,8 +129,12 @@ public class CheckLicenseExpirationTests
     public async Task Handle_ShouldRaiseLicenseExpirationCheckedDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         _currentUser.UserId.Returns(Guid.NewGuid());
@@ -135,8 +158,12 @@ public class CheckLicenseExpirationTests
         // Arrange
         var customerId = Guid.NewGuid();
         // License that expired exactly at current moment (UtcNow is already past ValidTo)
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddMilliseconds(-1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow.AddYears(-1),
+            DateTime.UtcNow.AddMilliseconds(-1)
+        );
 
         _currentUser.UserId.Returns(customerId);
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -149,8 +176,8 @@ public class CheckLicenseExpirationTests
         // Assert
         response.LicenseExpired.Should().BeTrue();
 
-        await _mediator.Received(1).Send(
-            Arg.Any<DeactivateLicenseCommand>(),
-            Arg.Any<CancellationToken>());
+        await _mediator
+            .Received(1)
+            .Send(Arg.Any<DeactivateLicenseCommand>(), Arg.Any<CancellationToken>());
     }
 }

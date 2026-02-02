@@ -1,10 +1,10 @@
 using FluentAssertions;
 using License.Features.GenerateKey;
+using MediatR;
 using NSubstitute;
+using Shared.Core.Domain.DomainEvents;
 using Shared.Core.Domain.Exceptions;
 using Shared.Core.Domain.Repositories;
-using MediatR;
-using Shared.Core.Domain.DomainEvents;
 using LicenseAggregate = License.Domain.Aggregates.License;
 
 namespace License.Tests.Application;
@@ -26,7 +26,12 @@ public class GenerateKeyTests
     public async Task Handle_WithValidLicenseId_ShouldGenerateKeyAndReturnResponse()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
         var command = new GenerateKeyCommand { LicenseId = license.Id };
@@ -58,7 +63,8 @@ public class GenerateKeyTests
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -66,7 +72,12 @@ public class GenerateKeyTests
     public async Task Handle_ShouldRaiseKeyGeneratedDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -88,17 +99,41 @@ public class GenerateKeyTests
     public async Task Handle_WithMultipleKeysGenerated_ShouldAddAllKeys()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
         // Act
-        var response1 = await _handler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
-        var response2 = await _handler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
-        var response3 = await _handler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
+        var response1 = await _handler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
+        var response2 = await _handler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
+        var response3 = await _handler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
 
         // Assert
         license.Keys.Should().HaveCount(3);
-        license.Keys.Select(k => k.Id).Should().Contain(new[] { response1.GeneratedKeyId, response2.GeneratedKeyId, response3.GeneratedKeyId });
+        license
+            .Keys.Select(k => k.Id)
+            .Should()
+            .Contain(
+                new[]
+                {
+                    response1.GeneratedKeyId,
+                    response2.GeneratedKeyId,
+                    response3.GeneratedKeyId,
+                }
+            );
         license.Keys.Select(k => k.Id).Should().OnlyHaveUniqueItems();
         license.Keys.Select(k => k.Value).Should().OnlyHaveUniqueItems();
     }

@@ -27,8 +27,12 @@ public class ObtainKeyTests
     public async Task Handle_WithValidLicenseId_MaySucceedOrFail()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
@@ -50,8 +54,8 @@ public class ObtainKeyTests
             license.Keys.First().Value.Should().Be("EXTERNAL-SAMPLE-KEY-1234");
 
             // Domain event should be raised
-            var keyObtainedEvent = license.DomainEvents
-                .OfType<KeyObtainedFromPublisher>()
+            var keyObtainedEvent = license
+                .DomainEvents.OfType<KeyObtainedFromPublisher>()
                 .FirstOrDefault();
             keyObtainedEvent.Should().NotBeNull();
         }
@@ -84,16 +88,21 @@ public class ObtainKeyTests
 
         // If the external service succeeds (80% chance), we should get EntityNotFoundException
         // If it fails (20% chance), we get ExternalServiceFailedException before checking the license
-        exception.Which.Should().Match(ex =>
-            ex is EntityNotFoundException || ex is ExternalServiceFailedException);
+        exception
+            .Which.Should()
+            .Match(ex => ex is EntityNotFoundException || ex is ExternalServiceFailedException);
     }
 
     [Fact]
     public async Task Handle_MultipleAttempts_ShouldEventuallySucceed()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
@@ -119,7 +128,9 @@ public class ObtainKeyTests
         }
 
         // Assert
-        succeeded.Should().BeTrue($"should succeed within {maxAttempts} attempts with 80% success rate");
+        succeeded
+            .Should()
+            .BeTrue($"should succeed within {maxAttempts} attempts with 80% success rate");
 
         // After success, only one key should be added (since we're using the same license)
         // Note: Multiple attempts add multiple keys in this implementation

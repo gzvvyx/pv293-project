@@ -1,6 +1,6 @@
 using FluentAssertions;
-using License.Features.ActivateLicense;
 using License.Domain.Enums;
+using License.Features.ActivateLicense;
 using NSubstitute;
 using Shared.Core.Domain.DomainEvents;
 using Shared.Core.Domain.Exceptions;
@@ -24,7 +24,12 @@ public class ActivateLicenseTests
     public async Task Handle_WithValidLicenseId_ShouldActivateLicenseAndReturnResponse()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
         var command = new ActivateLicenseCommand { LicenseId = license.Id };
@@ -54,7 +59,8 @@ public class ActivateLicenseTests
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<EntityNotFoundException>()
+        await act.Should()
+            .ThrowAsync<EntityNotFoundException>()
             .WithMessage($"License with ID '{licenseId}' was not found.");
     }
 
@@ -62,7 +68,12 @@ public class ActivateLicenseTests
     public async Task Handle_ShouldRaiseLicenseActivatedDomainEvent()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.ClearDomainEvents();
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -83,7 +94,12 @@ public class ActivateLicenseTests
     public async Task Handle_WhenLicenseAlreadyActive_ShouldStillSetStatusToActive()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
         license.Activate(); // Activate once
         license.ClearDomainEvents();
 

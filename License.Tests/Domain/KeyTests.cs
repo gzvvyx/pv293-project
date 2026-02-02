@@ -96,7 +96,11 @@ public class KeyTests
         var key = Key.Create();
 
         // Assert
-        key.Value.Should().Match(v => v.All(c => !char.IsLower(c)), "the value should not contain any lowercase characters");
+        key.Value.Should()
+            .Match(
+                v => v.All(c => !char.IsLower(c)),
+                "the value should not contain any lowercase characters"
+            );
     }
 
     [Theory]

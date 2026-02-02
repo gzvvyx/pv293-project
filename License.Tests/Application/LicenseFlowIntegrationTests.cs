@@ -42,8 +42,12 @@ public class LicenseFlowIntegrationTests
 
         // Arrange
         var ownerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.Empty, "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.Empty,
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _currentUser.UserId.Returns(ownerId);
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
@@ -51,8 +55,14 @@ public class LicenseFlowIntegrationTests
         var mediator = Substitute.For<IMediator>();
 
         // Step 1: Assign licenses to owner
-        var assignHandler = new AssignLicensesToCurrentUserCommandHandler(_currentUser, _licenseRepository);
-        var assignCommand = new AssignLicensesToOwnerCommand { LicenseIds = new List<Guid> { license.Id } };
+        var assignHandler = new AssignLicensesToCurrentUserCommandHandler(
+            _currentUser,
+            _licenseRepository
+        );
+        var assignCommand = new AssignLicensesToOwnerCommand
+        {
+            LicenseIds = new List<Guid> { license.Id },
+        };
 
         await assignHandler.Handle(assignCommand, CancellationToken.None);
 
@@ -69,16 +79,22 @@ public class LicenseFlowIntegrationTests
         await assignEventHandler.Handle(assignEvent!, CancellationToken.None);
 
         // Verify GenerateKeyCommand was triggered
-        await mediator.Received(1).Send(
-            Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await mediator
+            .Received(1)
+            .Send(
+                Arg.Is<GenerateKeyCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
 
         // Step 3: Execute GenerateKey command
         license.ClearDomainEvents();
         var generateKeyHandler = new GenerateKeyCommandHandler(mediator, _licenseRepository);
         var generateKeyCommand = new GenerateKeyCommand { LicenseId = license.Id };
 
-        var keyResponse = await generateKeyHandler.Handle(generateKeyCommand, CancellationToken.None);
+        var keyResponse = await generateKeyHandler.Handle(
+            generateKeyCommand,
+            CancellationToken.None
+        );
 
         // Assert after key generation
         license.Keys.Should().HaveCount(1);
@@ -93,9 +109,12 @@ public class LicenseFlowIntegrationTests
         await keyGeneratedHandler.Handle(keyEvent!, CancellationToken.None);
 
         // Verify ActivateLicenseCommand was triggered
-        await mediator.Received(1).Send(
-            Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await mediator
+            .Received(1)
+            .Send(
+                Arg.Is<ActivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
 
         // Step 5: Execute ActivateLicense command
         license.ClearDomainEvents();
@@ -123,8 +142,12 @@ public class LicenseFlowIntegrationTests
 
         // Arrange
         var customerId = Guid.NewGuid();
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Expired License",
-            DateTime.UtcNow.AddYears(-2), DateTime.UtcNow.AddYears(-1)); // Expired
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Expired License",
+            DateTime.UtcNow.AddYears(-2),
+            DateTime.UtcNow.AddYears(-1)
+        ); // Expired
         license.Activate(); // Start as active
 
         _currentUser.UserId.Returns(customerId);
@@ -133,23 +156,37 @@ public class LicenseFlowIntegrationTests
         var mediator = Substitute.For<IMediator>();
 
         // Step 1: Check license expiration
-        var checkExpirationHandler = new ExpireLicenseCommandHandler(mediator, _licenseRepository, _currentUser);
+        var checkExpirationHandler = new ExpireLicenseCommandHandler(
+            mediator,
+            _licenseRepository,
+            _currentUser
+        );
         var checkCommand = new CheckLicenseExpirationCommand { LicenseId = license.Id };
 
-        var checkResponse = await checkExpirationHandler.Handle(checkCommand, CancellationToken.None);
+        var checkResponse = await checkExpirationHandler.Handle(
+            checkCommand,
+            CancellationToken.None
+        );
 
         // Assert
         checkResponse.LicenseExpired.Should().BeTrue();
 
         // Verify both deactivate and notify commands were sent
-        await mediator.Received(1).Send(
-            Arg.Is<DeactivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
-            Arg.Any<CancellationToken>());
+        await mediator
+            .Received(1)
+            .Send(
+                Arg.Is<DeactivateLicenseCommand>(cmd => cmd.LicenseId == license.Id),
+                Arg.Any<CancellationToken>()
+            );
 
-        await mediator.Received(1).Send(
-            Arg.Is<License.Features.NotifyCustomerAboutLicenseExpiration.NotifyCustomerAboutLicenseExpirationCommand>(
-                cmd => cmd.LicenseId == license.Id && cmd.CustomerId == customerId),
-            Arg.Any<CancellationToken>());
+        await mediator
+            .Received(1)
+            .Send(
+                Arg.Is<License.Features.NotifyCustomerAboutLicenseExpiration.NotifyCustomerAboutLicenseExpirationCommand>(
+                    cmd => cmd.LicenseId == license.Id && cmd.CustomerId == customerId
+                ),
+                Arg.Any<CancellationToken>()
+            );
 
         // Step 2: Execute deactivate command
         license.ClearDomainEvents();
@@ -167,9 +204,24 @@ public class LicenseFlowIntegrationTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var license1 = LicenseAggregate.Create(Guid.Empty, "License 1", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license2 = LicenseAggregate.Create(Guid.Empty, "License 2", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        var license3 = LicenseAggregate.Create(Guid.Empty, "License 3", DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license1 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 1",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license2 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 2",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
+        var license3 = LicenseAggregate.Create(
+            Guid.Empty,
+            "License 3",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _currentUser.UserId.Returns(ownerId);
         _licenseRepository.GetByIdAsync(license1.Id).Returns(license1);
@@ -177,10 +229,13 @@ public class LicenseFlowIntegrationTests
         _licenseRepository.GetByIdAsync(license3.Id).Returns(license3);
 
         // Act: Assign all licenses
-        var assignHandler = new AssignLicensesToCurrentUserCommandHandler(_currentUser, _licenseRepository);
+        var assignHandler = new AssignLicensesToCurrentUserCommandHandler(
+            _currentUser,
+            _licenseRepository
+        );
         var assignCommand = new AssignLicensesToOwnerCommand
         {
-            LicenseIds = new List<Guid> { license1.Id, license2.Id, license3.Id }
+            LicenseIds = new List<Guid> { license1.Id, license2.Id, license3.Id },
         };
 
         await assignHandler.Handle(assignCommand, CancellationToken.None);
@@ -200,8 +255,12 @@ public class LicenseFlowIntegrationTests
     public async Task ActivationCycle_ActivateDeactivateActivate_ShouldWorkCorrectly()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
@@ -212,15 +271,24 @@ public class LicenseFlowIntegrationTests
         license.LicenseStatus.Should().Be(LicenseStatus.Inactive);
 
         // Act: Activate
-        await activateHandler.Handle(new ActivateLicenseCommand { LicenseId = license.Id }, CancellationToken.None);
+        await activateHandler.Handle(
+            new ActivateLicenseCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
         license.LicenseStatus.Should().Be(LicenseStatus.Active);
 
         // Act: Deactivate
-        await deactivateHandler.Handle(new DeactivateLicenseCommand { LicenseId = license.Id }, CancellationToken.None);
+        await deactivateHandler.Handle(
+            new DeactivateLicenseCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
         license.LicenseStatus.Should().Be(LicenseStatus.Inactive);
 
         // Act: Activate again
-        await activateHandler.Handle(new ActivateLicenseCommand { LicenseId = license.Id }, CancellationToken.None);
+        await activateHandler.Handle(
+            new ActivateLicenseCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
         license.LicenseStatus.Should().Be(LicenseStatus.Active);
 
         // Verify SaveChanges was called for each operation
@@ -231,8 +299,12 @@ public class LicenseFlowIntegrationTests
     public async Task GenerateMultipleKeys_ShouldAllBeUnique()
     {
         // Arrange
-        var license = LicenseAggregate.Create(Guid.NewGuid(), "Test License",
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
+        var license = LicenseAggregate.Create(
+            Guid.NewGuid(),
+            "Test License",
+            DateTime.UtcNow,
+            DateTime.UtcNow.AddYears(1)
+        );
 
         _licenseRepository.GetByIdAsync(license.Id).Returns(license);
 
@@ -240,9 +312,18 @@ public class LicenseFlowIntegrationTests
         var generateKeyHandler = new GenerateKeyCommandHandler(mediator, _licenseRepository);
 
         // Act: Generate multiple keys
-        var keyId1 = await generateKeyHandler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
-        var keyId2 = await generateKeyHandler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
-        var keyId3 = await generateKeyHandler.Handle(new GenerateKeyCommand { LicenseId = license.Id }, CancellationToken.None);
+        var keyId1 = await generateKeyHandler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
+        var keyId2 = await generateKeyHandler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
+        var keyId3 = await generateKeyHandler.Handle(
+            new GenerateKeyCommand { LicenseId = license.Id },
+            CancellationToken.None
+        );
 
         // Assert
         license.Keys.Should().HaveCount(3);
